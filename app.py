@@ -1,11 +1,35 @@
+# -*- coding: utf-8 -*-
+"""
+Vorlesezeit Geschichtenwerkstatt
+
+Eigenständige Streamlit-App für Eltern.
+Erstellt Märchenentwürfe zu bekannten traditionellen Märchenstoffen.
+Eltern prüfen und bearbeiten den Entwurf, bevor sie ihn übernehmen.
+
+KI-Zugang
+- Betreiber-Key aus Streamlit Secrets oder Umgebungsvariable.
+- Optionaler persönlicher Groq-Key, nur in der aktuellen Sitzung.
+- Demo-Limit aktuell 3 erfolgreiche Erstellungen pro Sitzung.
+- Das ist kein dauerhaftes Tageslimit.
+
+Datenschutz
+- Die Generierungsanfrage geht an den Streamlit-Server und Groq.
+- Der persönliche API-Key wird vom App-Code nicht auf Datei gespeichert.
+- Vor einer öffentlichen Nutzung müssen Hosting-Logs und Anbieterbedingungen
+  separat geprüft werden.
+"""
+
 import os
+import re
+import time
+
 import requests
 import streamlit as st
 
 
-OLLAMA_URL = os.getenv("OLLAMA_URL", "http://localhost:11434")
-DEFAULT_MODEL = os.getenv("OLLAMA_MODEL", "llama3.1:8b")
-
+# ---------------------------------------------------------------------------
+# Grundkonfiguration
+# ---------------------------------------------------------------------------
 
 st.set_page_config(
     page_title="Vorlesezeit Geschichtenwerkstatt",
@@ -13,134 +37,361 @@ st.set_page_config(
     layout="centered",
 )
 
+APP_TITLE = "Vorlesezeit Geschichtenwerkstatt"
+DEMO_LIMIT = 3
 
-def build_prompt(
+# Diese Modellnamen stammen aus deiner bereitgestellten Swiss-CV-Match-Datei.
+# Die Geschichtenwerkstatt bleibt ein eigenständiges Projekt.
+MODELS = [
+    "openai/gpt-oss-120b",
+    "openai/gpt-oss-20b",
+    "qwen/qwen3.8-27b",
+    "allam-2-7b",
+]
+
+DEFAULT_BASE_URL = "https://api.groq.com/openai/v1"
+
+
+# ---------------------------------------------------------------------------
+# Secrets und API-Konfiguration
+# ---------------------------------------------------------------------------
+
+def read_secret(name: str, default: str = "") -> str:
+    """Liest zuerst Streamlit Secrets, danach Umgebungsvariablen."""
+    try:
+        value = st.secrets.get(name, "")
+        if value:
+            return str(value).strip()
+    except Exception:
+        # Lokal kann st.secrets fehlen. Dann Umgebungsvariable verwenden.
+        pass
+
+    return os.getenv(name, default).strip()
+
+
+OPERATOR_API_KEY = read_secret("GROQ_API_KEY")
+BASE_URL = read_secret("LLM_BASE_URL", DEFAULT_BASE_URL).rstrip("/")
+
+
+def get_user_key() -> str:
+    """Der optionale Nutzer-Key bleibt in der Streamlit-Sitzung."""
+    return (st.session_state.get("user_api_key") or "").strip()
+
+
+def get_active_key() -> str:
+    """Ein eingegebener persönlicher Key hat Vorrang vor dem Demo-Key."""
+    return get_user_key() or OPERATOR_API_KEY
+
+
+def using_demo_key() -> bool:
+    return bool(OPERATOR_API_KEY) and not bool(get_user_key())
+
+
+# ---------------------------------------------------------------------------
+# Story-Prompt
+# ---------------------------------------------------------------------------
+
+def build_story_prompt(
     title: str,
     age_range: str,
-    length: str,
+    length_label: str,
     tone: str,
-    known_elements: str,
-    wishes: str,
+    preserve: str,
+    new_ideas: str,
     avoid: str,
 ) -> str:
-    """Erstellt eine sichere, klare Anweisung für den lokalen Textentwurf."""
+    """Baut eine Anweisung für einen eigenständigen Märchenentwurf."""
 
-    details = []
+    optional_details = []
 
-    if known_elements.strip():
-        details.append(
-            f"Gewünschte bekannte Motive oder Figuren: {known_elements.strip()}"
+    if preserve.strip():
+        optional_details.append(
+            f"Traditionelle Motive, die erkennbar bleiben sollen: "
+            f"{preserve.strip()}"
         )
 
-    if wishes.strip():
-        details.append(f"Zusätzliche Wünsche der Eltern: {wishes.strip()}")
+    if new_ideas.strip():
+        optional_details.append(
+            f"Neue Wünsche für diese Variante: {new_ideas.strip()}"
+        )
 
     if avoid.strip():
-        details.append(f"Bitte vermeiden: {avoid.strip()}")
+        optional_details.append(
+            f"Bitte vermeiden: {avoid.strip()}"
+        )
 
-    details_text = "\n".join(details) if details else "Keine weiteren Vorgaben."
+    details = (
+        "\n".join(f"- {item}" for item in optional_details)
+        if optional_details
+        else "- Keine zusätzlichen Vorgaben."
+    )
 
     return f"""
-Du bist eine einfühlsame Märchenerzählerin und schreibst einen neuen,
-eigenständigen Märchentext für Kinder.
+Du schreibst einen eigenständigen, warmherzigen Märchentext für Kinder.
+Der Text ist ein Entwurf für Erwachsene zur Prüfung, nicht automatisch
+eine freigegebene Geschichte.
 
-AUFGABE
-Schreibe eine neue Märchenfassung mit dem Titel oder Ausgangsstoff:
-„{title.strip()}“
+MÄRCHENSTOFF ODER TITEL
+{title.strip()}
 
-ZIELGRUPPE
-Kinder im Alter von {age_range}.
+ZIELALTER
+{age_range}
 
-LÄNGE
-{length}. Schreibe zusammenhängende, gut vorlesbare Prosa.
+GEWÜNSCHTE LÄNGE
+{length_label}
 
 ERZÄHLTON
-{tone}.
+{tone}
 
-VORGABEN DER ELTERN
-{details_text}
+VORGABEN
+{details}
 
-WICHTIGE REGELN
-- Schreibe den Märchentext in eigenen, neuen Formulierungen.
-- Übernimm keine Sätze aus modernen Büchern, Filmen oder anderen geschützten Fassungen.
-- Verwende keine Figuren, Szenen oder Gestaltungselemente aus modernen Verfilmungen.
-- Wenn der Ausgangsstoff ein bekanntes Volksmärchen ist, orientiere dich nur an den
-  allgemeinen, traditionellen Motiven.
-- Erzähle warm, verständlich und altersgerecht.
-- Vermeide unnötig bedrohliche, grausame oder beschämende Szenen.
-- Die Geschichte soll einen klaren Anfang, eine Entwicklung und ein stimmiges Ende haben.
-- Baue keine Belehrung oder Erklärung außerhalb der Geschichte ein.
-- Gib nur den fertigen Märchentext aus.
+REGELN
+- Schreibe den Märchentext vollständig neu und in eigenen Formulierungen.
+- Bei einem traditionellen Volksmärchen darf die allgemein bekannte
+  Grundhandlung erkennbar bleiben.
+- Kopiere keine Formulierungen aus modernen Büchern, Filmen oder anderen
+  geschützten Fassungen.
+- Verwende keine eigens für moderne Verfilmungen erfundenen Figuren,
+  Szenen, Dialoge oder Gestaltungselemente.
+- Erzähle altersgerecht, verständlich und gut zum Vorlesen.
+- Vermeide unnötig grausame, beschämende oder stark beängstigende Inhalte.
+- Gib der Hauptfigur eine nachvollziehbare Entwicklung und ein stimmiges Ende.
+- Erfinde keine Behauptung, der Text stamme aus einer historischen Quelle.
+- Gib nur den Märchentext aus, ohne Vorwort, Analyse oder Hinweise an Erwachsene.
 """.strip()
 
 
-def generate_with_ollama(model: str, prompt: str) -> str:
-    """Sendet den Prompt ausschließlich an den lokal laufenden Ollama-Dienst."""
+# ---------------------------------------------------------------------------
+# Groq-kompatible Chat-Anfrage
+# ---------------------------------------------------------------------------
 
-    endpoint = f"{OLLAMA_URL.rstrip('/')}/api/generate"
+class ProviderError(Exception):
+    """Verständlicher Fehler bei der Modellanfrage."""
 
-    response = requests.post(
-        endpoint,
-        json={
-            "model": model.strip(),
-            "prompt": prompt,
-            "stream": False,
-            "options": {
-                "temperature": 0.75,
-                "num_predict": 3000,
+
+def call_model(
+    api_key: str,
+    model: str,
+    prompt: str,
+    max_tokens: int,
+) -> str:
+    """Sendet eine Anfrage an den konfigurierten OpenAI-kompatiblen Endpunkt."""
+
+    endpoint = f"{BASE_URL}/chat/completions"
+
+    payload = {
+        "model": model,
+        "messages": [
+            {
+                "role": "system",
+                "content": (
+                    "Du bist eine sorgfältige deutschsprachige "
+                    "Märchenerzählerin. Folge den Vorgaben der Anfrage."
+                ),
             },
-        },
-        timeout=(5, 600),
-    )
+            {
+                "role": "user",
+                "content": prompt,
+            },
+        ],
+        "temperature": 0.75,
+        "max_tokens": max_tokens,
+    }
 
-    response.raise_for_status()
-    payload = response.json()
-    text = payload.get("response", "").strip()
+    try:
+        response = requests.post(
+            endpoint,
+            json=payload,
+            headers={
+                "Authorization": f"Bearer {api_key}",
+                "Content-Type": "application/json",
+            },
+            timeout=180,
+        )
+    except requests.exceptions.Timeout as exc:
+        raise ProviderError(
+            "Der KI-Dienst hat zu lange gebraucht. "
+            "Versuche es später oder wähle eine kürzere Geschichte."
+        ) from exc
+    except requests.exceptions.RequestException as exc:
+        raise ProviderError(
+            "Der KI-Dienst konnte nicht erreicht werden. "
+            "Prüfe die Verbindung und den konfigurierten Endpunkt."
+        ) from exc
+
+    if response.status_code == 401:
+        raise ProviderError(
+            "Der API-Key wurde abgelehnt. Prüfe deinen persönlichen Key "
+            "oder den Betreiber-Key in Streamlit Secrets."
+        )
+
+    if response.status_code == 429:
+        raise ProviderError(
+            "Das Nutzungslimit des KI-Anbieters ist gerade erreicht. "
+            "Warte etwas oder verwende einen eigenen API-Key."
+        )
+
+    if response.status_code != 200:
+        # Antworttext bewusst begrenzen. Keine Request-Header oder Keys ausgeben.
+        detail = response.text[:250].replace("\n", " ")
+        raise ProviderError(
+            f"Der KI-Dienst meldet HTTP {response.status_code}. {detail}"
+        )
+
+    try:
+        data = response.json()
+        text = data["choices"][0]["message"]["content"].strip()
+    except (ValueError, KeyError, IndexError, TypeError) as exc:
+        raise ProviderError(
+            "Die Antwort des KI-Dienstes hatte ein unerwartetes Format."
+        ) from exc
 
     if not text:
-        raise ValueError("Das Modell hat keinen Text zurückgegeben.")
+        raise ProviderError("Das Modell hat keinen Märchentext zurückgegeben.")
 
     return text
 
 
+def generate_story(prompt: str, max_tokens: int) -> tuple[str, str]:
+    """
+    Versucht das bevorzugte Modell und danach die übrigen Fallback-Modelle.
+    Das Demo-Limit zählt erfolgreiche Erstellungen pro Sitzung.
+    """
+
+    api_key = get_active_key()
+
+    if not api_key:
+        raise ProviderError(
+            "Es ist kein Betreiber-Key eingerichtet. "
+            "Hinterlege GROQ_API_KEY in Streamlit Secrets oder gib unten "
+            "einen eigenen API-Key ein."
+        )
+
+    preferred = st.session_state.get("selected_model", MODELS[0])
+    model_order = [preferred] + [model for model in MODELS if model != preferred]
+    errors = []
+
+    for model in model_order:
+        try:
+            text = call_model(api_key, model, prompt, max_tokens)
+            return text, model
+        except ProviderError as exc:
+            message = str(exc)
+            errors.append(f"{model}: {message}")
+
+            # Bei ungültigem Key oder Provider-Limit ist Modellwechsel
+            # normalerweise keine Lösung.
+            if "API-Key wurde abgelehnt" in message:
+                break
+            if "Nutzungslimit" in message:
+                break
+
+    raise ProviderError(
+        "Es konnte kein Modell den Entwurf erstellen.\n\n"
+        + "\n".join(errors)
+    )
+
+
+# ---------------------------------------------------------------------------
+# Seitenelemente und Transparenz
+# ---------------------------------------------------------------------------
+
 st.title("📖 Vorlesezeit Geschichtenwerkstatt")
 st.write(
-    "Erstelle einen Märchenentwurf, prüfe ihn und bearbeite ihn. "
-    "Erst du entscheidest, ob er in die Vorlesezeit-App übernommen wird."
+    "Hier entsteht ein Märchenentwurf für Erwachsene. "
+    "Du prüfst und bearbeitest ihn, bevor du entscheidest, ob er "
+    "in die Vorlesezeit-App übernommen wird."
 )
 
-st.info(
-    "Dieser Prototyp verwendet Ollama auf diesem Rechner. "
-    "Die Eingaben werden an den lokalen Ollama-Dienst gesendet, nicht an einen "
-    "externen KI-Anbieter. Das gilt nur, wenn Ollama tatsächlich lokal läuft."
-)
-
-with st.expander("Voraussetzung für die automatische Erstellung"):
+with st.expander("Datenschutz und KI-Verarbeitung", expanded=True):
     st.markdown(
         """
-Ollama muss auf diesem Rechner installiert und gestartet sein. Zusätzlich muss
-mindestens ein Sprachmodell heruntergeladen sein. Der voreingestellte Modellname
-ist `llama3.1:8b`.
+Wenn du einen Entwurf erstellen lässt, werden Märchentitel, Altersangabe,
+Erzählwünsche und eventuelle zusätzliche Vorgaben über den App-Server an den
+eingestellten KI-Dienst gesendet. Bitte gib keine Namen, Adressen oder anderen
+persönlichen Angaben über Kinder ein.
 
-Wenn du ein anderes lokales Ollama-Modell verwendest, trage dessen genauen Namen
-im Feld „Lokales Modell“ ein. Die Qualität und Geschwindigkeit hängen vom
-Modell und deinem Rechner ab.
+Ein persönlicher API-Key wird vom App-Code nicht in eine Datei geschrieben.
+Er wird für die Dauer der Sitzung im Arbeitsspeicher der Streamlit-App gehalten
+und für die Anfrage an den KI-Dienst verwendet. Der Hosting-Anbieter kann
+technische Zugriffsdaten erfassen. Die Bedingungen des KI-Anbieters gelten
+zusätzlich.
+
+Das spätere Vorlesen einer bereits gespeicherten Geschichte in der separaten
+Vorlesezeit-App ist davon getrennt.
 """
     )
 
-st.subheader("1. Märchenidee")
 
-title = st.text_input(
-    "Titel oder Märchenstoff",
-    placeholder="Zum Beispiel Rotkäppchen oder Der Sterntaler",
-    max_chars=120,
-)
+# ---------------------------------------------------------------------------
+# Sidebar. Modell und persönlicher API-Key
+# ---------------------------------------------------------------------------
 
-col1, col2 = st.columns(2)
+with st.sidebar:
+    st.header("Einstellungen")
 
-with col1:
+    st.selectbox(
+        "Bevorzugtes Modell",
+        MODELS,
+        key="selected_model",
+        help="Bei technischen Fehlern versucht die App weitere Modelle aus der Liste.",
+    )
+
+    if OPERATOR_API_KEY:
+        st.success("Demo-Zugang ist eingerichtet.")
+    else:
+        st.warning(
+            "Kein Demo-Zugang eingerichtet. "
+            "Ein eigener API-Key kann verwendet werden."
+        )
+
+    st.divider()
+    st.subheader("Eigener API-Key")
+
+    st.caption(
+        "Optional. Der eigene Key wird nur in dieser App-Sitzung verwendet. "
+        "Schliesst du die Sitzung, musst du ihn beim nächsten Besuch erneut eingeben."
+    )
+
+    st.text_input(
+        "API-Key",
+        type="password",
+        key="user_api_key",
+        placeholder="Key hier einfügen",
+        help="Der Key wird nicht im Quellcode oder in einer Datei gespeichert.",
+    )
+
+    if get_user_key():
+        st.success("Eigener Key ist für diese Sitzung eingetragen.")
+    elif OPERATOR_API_KEY:
+        used = st.session_state.get("successful_demo_calls", 0)
+        remaining = max(0, DEMO_LIMIT - used)
+        st.caption(
+            f"Demo-Kontingent: {remaining} von {DEMO_LIMIT} "
+            "erfolgreichen Entwürfen in dieser Sitzung übrig."
+        )
+        st.caption(
+            "Hinweis. Das ist ein Sitzungslimit, kein verlässliches "
+            "Kalendertagslimit."
+        )
+
+
+# ---------------------------------------------------------------------------
+# Eingabeformular
+# ---------------------------------------------------------------------------
+
+st.subheader("1. Märchenidee eingeben")
+
+with st.form("story_form"):
+    title = st.text_input(
+        "Titel oder traditioneller Märchenstoff",
+        placeholder="Zum Beispiel Rotkäppchen oder Sterntaler",
+        max_chars=120,
+    )
+
     age_range = st.selectbox(
-        "Für welches Alter?",
+        "Alter der Kinder",
         [
             "3 bis 4 Jahre",
             "4 bis 6 Jahre",
@@ -150,171 +401,163 @@ with col1:
         index=1,
     )
 
-with col2:
-    length = st.selectbox(
+    length_choice = st.selectbox(
         "Gewünschte Länge",
         [
-            "kurz, etwa 3 bis 5 Minuten",
-            "mittel, etwa 6 bis 8 Minuten",
-            "lang, etwa 10 bis 12 Minuten",
+            "Kurz, etwa 3 bis 5 Minuten",
+            "Mittel, etwa 6 bis 8 Minuten",
+            "Lang, etwa 10 bis 12 Minuten",
         ],
         index=1,
     )
 
-tone = st.selectbox(
-    "Erzählton",
-    [
-        "warm, ruhig und geborgen",
-        "abenteuerlich, aber nicht zu aufregend",
-        "humorvoll und leicht",
-        "poetisch und fantasievoll",
-        "spannend mit gutem, beruhigendem Ende",
-    ],
-)
+    length_tokens = {
+        "Kurz, etwa 3 bis 5 Minuten": 1800,
+        "Mittel, etwa 6 bis 8 Minuten": 3000,
+        "Lang, etwa 10 bis 12 Minuten": 4500,
+    }
 
-known_elements = st.text_input(
-    "Welche traditionellen Motive sollen vorkommen?",
-    placeholder="Zum Beispiel ein roter Umhang und ein Wald",
-    max_chars=300,
-)
+    tone = st.selectbox(
+        "Erzählton",
+        [
+            "Warm, ruhig und geborgen",
+            "Abenteuerlich, aber nicht zu aufregend",
+            "Humorvoll und leicht",
+            "Poetisch und fantasievoll",
+            "Spannend mit einem beruhigenden Ende",
+        ],
+    )
 
-wishes = st.text_area(
-    "Was soll in dieser neuen Fassung anders oder besonders sein?",
-    placeholder=(
-        "Zum Beispiel soll die Hauptfigur selbst eine kluge Lösung finden."
-    ),
-    max_chars=1000,
-    height=100,
-)
+    preserve = st.text_input(
+        "Welche bekannten Motive sollen erkennbar bleiben?",
+        placeholder="Zum Beispiel Wald, Grossmutter und roter Umhang",
+        max_chars=300,
+    )
 
-avoid = st.text_area(
-    "Gibt es etwas, das vermieden werden soll?",
-    placeholder="Zum Beispiel starke Angst, Gewalt oder ein trauriges Ende",
-    max_chars=500,
-    height=80,
-)
+    new_ideas = st.text_area(
+        "Was soll in dieser Variante neu oder anders sein?",
+        placeholder="Zum Beispiel löst die Hauptfigur das Problem selbst.",
+        max_chars=800,
+        height=100,
+    )
 
-st.subheader("2. Lokale Erstellung")
+    avoid = st.text_area(
+        "Was soll vermieden werden?",
+        placeholder="Zum Beispiel sehr beängstigende Szenen oder ein trauriges Ende",
+        max_chars=500,
+        height=80,
+    )
 
-model_name = st.text_input(
-    "Lokales Modell",
-    value=DEFAULT_MODEL,
-    help=(
-        "Der Name muss zu einem Modell passen, das bereits mit Ollama "
-        "heruntergeladen wurde."
-    ),
-)
+    submitted = st.form_submit_button(
+        "Märchenentwurf erstellen",
+        type="primary",
+    )
 
-if st.button("Märchenentwurf erstellen", type="primary"):
+
+# ---------------------------------------------------------------------------
+# Entwurf erstellen
+# ---------------------------------------------------------------------------
+
+if submitted:
     if not title.strip():
-        st.warning("Bitte gib zuerst einen Titel oder Märchenstoff ein.")
-    elif not model_name.strip():
-        st.warning("Bitte gib den Namen eines lokalen Ollama-Modells ein.")
+        st.warning("Gib bitte zuerst einen Titel oder Märchenstoff ein.")
+    elif not get_active_key():
+        st.error(
+            "Für die Erstellung fehlt ein KI-Zugang. "
+            "Es gibt weder einen Demo-Key in den Secrets noch einen "
+            "eingegebenen persönlichen Key."
+        )
+    elif using_demo_key() and st.session_state.get(
+        "successful_demo_calls", 0
+    ) >= DEMO_LIMIT:
+        st.error(
+            f"Das Demo-Limit von {DEMO_LIMIT} erfolgreichen Erstellungen "
+            "für diese Sitzung ist erreicht. Du kannst einen eigenen "
+            "API-Key eingeben oder es später in einer neuen Sitzung erneut versuchen."
+        )
     else:
-        prompt = build_prompt(
+        prompt = build_story_prompt(
             title=title,
             age_range=age_range,
-            length=length,
+            length_label=length_choice,
             tone=tone,
-            known_elements=known_elements,
-            wishes=wishes,
+            preserve=preserve,
+            new_ideas=new_ideas,
             avoid=avoid,
         )
 
         with st.spinner(
-            "Das lokale Modell schreibt den Entwurf. "
-            "Beim ersten Start kann es länger dauern."
+            "Der Entwurf wird erstellt. Das kann je nach Modell etwas dauern."
         ):
             try:
-                generated_text = generate_with_ollama(model_name, prompt)
+                generated_text, used_model = generate_story(
+                    prompt=prompt,
+                    max_tokens=length_tokens[length_choice],
+                )
+
                 st.session_state["story_draft"] = generated_text
                 st.session_state["story_title"] = title.strip()
-                st.success("Der Entwurf ist da. Bitte lies ihn vollständig durch.")
-            except requests.exceptions.ConnectionError:
-                st.error(
-                    "Ollama wurde unter "
-                    f"`{OLLAMA_URL}` nicht gefunden. "
-                    "Prüfe, ob Ollama installiert und gestartet ist."
-                )
-            except requests.exceptions.Timeout:
-                st.error(
-                    "Das Modell hat zu lange gebraucht. "
-                    "Versuche es mit einem kürzeren Text oder einem kleineren Modell."
-                )
-            except requests.exceptions.HTTPError as error:
-                detail = ""
-                if error.response is not None:
-                    detail = error.response.text[:500]
+                st.session_state["story_model"] = used_model
 
-                st.error(
-                    "Ollama hat die Anfrage abgelehnt. "
-                    "Prüfe, ob das Modell genau so installiert ist, "
-                    "wie es im Feld angegeben ist."
-                )
-                if detail:
-                    st.code(detail)
-            except (ValueError, requests.exceptions.RequestException) as error:
-                st.error(f"Der Entwurf konnte nicht erstellt werden: {error}")
-            except Exception as error:
-                st.error(
-                    "Unerwarteter Fehler. "
-                    "Notiere die Meldung, damit wir sie gemeinsam prüfen können."
-                )
-                st.code(str(error))
+                if using_demo_key():
+                    st.session_state["successful_demo_calls"] = (
+                        st.session_state.get("successful_demo_calls", 0) + 1
+                    )
+
+                st.success(f"Entwurf erstellt mit {used_model}.")
+            except ProviderError as exc:
+                st.error(str(exc))
 
 
-if "story_draft" in st.session_state:
-    st.subheader("3. Prüfen und bearbeiten")
+# ---------------------------------------------------------------------------
+# Prüfen, bearbeiten und herunterladen
+# ---------------------------------------------------------------------------
+
+if st.session_state.get("story_draft"):
+    st.subheader("2. Entwurf prüfen und bearbeiten")
 
     st.warning(
-        "Der Text ist ein KI-Entwurf und noch nicht freigegeben. "
-        "Prüfe Inhalt, Altersangemessenheit, Sprache und Ende selbst."
+        "Das ist ein KI-Entwurf, noch keine freigegebene Kindergeschichte. "
+        "Bitte lies den vollständigen Text durch und bearbeite ihn bei Bedarf."
     )
 
+    story_title = st.session_state.get("story_title", "maerchen")
     edited_story = st.text_area(
         "Märchentext",
         value=st.session_state["story_draft"],
-        height=500,
+        height=520,
         key="edited_story",
     )
 
     st.caption(
-        f"Zeichen im aktuellen Text: {len(edited_story)}"
+        f"{len(edited_story)} Zeichen. "
+        f"Erstellt mit {st.session_state.get('story_model', 'unbekannt')}."
     )
 
-    safe_title = (
-        st.session_state.get("story_title", "maerchen")
-        .strip()
-        .replace(" ", "_")
-    )
-    safe_title = "".join(
-        character
-        for character in safe_title
-        if character.isalnum() or character in ("_", "-")
-    )
-    if not safe_title:
-        safe_title = "maerchen"
+    safe_filename = re.sub(r"[^A-Za-z0-9_-]+", "_", story_title).strip("_")
+    if not safe_filename:
+        safe_filename = "maerchen"
 
     st.download_button(
-        label="Geprüften Text als TXT herunterladen",
+        "Bearbeiteten Text als TXT herunterladen",
         data=edited_story,
-        file_name=f"{safe_title}.txt",
-        mime="text/plain",
+        file_name=f"{safe_filename}.txt",
+        mime="text/plain; charset=utf-8",
     )
 
     st.caption(
-        "Der Download speichert nur die von dir bearbeitete Textfassung. "
-        "Er fügt sie nicht automatisch in die Vorlesezeit-App ein."
+        "Der Download übernimmt die Geschichte nicht automatisch in die "
+        "Vorlesezeit-App. Du entscheidest selbst, wann und wo du sie einfügst."
     )
 
-with st.expander("Was diese erste Version noch nicht macht"):
+
+with st.expander("Was dieser Prototyp noch nicht macht"):
     st.markdown(
         """
-- Sie veröffentlicht keine Geschichte automatisch.
-- Sie überträgt keinen Text in die bestehende Vorlesezeit-App.
-- Sie erzeugt keine Stimme und keine MP3.
-- Sie ist noch nicht für den öffentlichen Betrieb auf Streamlit Hosting eingerichtet.
-- Die KI kann Fehler machen. Eltern prüfen den vollständigen Text vor der Nutzung.
+- Er gibt Geschichten nicht automatisch für Kinder frei.
+- Er veröffentlicht oder speichert Geschichten nicht automatisch im Repository.
+- Er erzeugt keine Stimme und keine MP3.
+- Er fügt keine Texte in die separate Vorlesezeit-App ein.
+- Das Demo-Limit ist momentan pro Sitzung, nicht pro Tag.
 """
     )
-
