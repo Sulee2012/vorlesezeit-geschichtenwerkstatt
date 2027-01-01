@@ -112,6 +112,16 @@ with tab_new:
     version_title = ""
     version_lang = "de"
 
+    def choose_version(t: dict, key: str) -> tuple[str, str]:
+        if t["source"] == "wikisource":
+            hits = src.filter_hits(src.search_versions(t["query"], "de"), t["title"])
+            if hits:
+                return st.radio("Welche Fassung?", [h["title"] for h in hits], key=key), "de"
+            st.warning("Bei Wikisource wurde dazu nichts gefunden. Unten kannst du eine Gliederung erstellen oder eine eigene Vorlage einfügen.")
+        elif t["source"] == "wikisource_en":
+            return t["page"], "en"
+        return "", "de"
+
     if mode == "Aus der Liste":
         region = st.selectbox("Rubrik", REGIONS, key="new_region")
         options = [t for t in tales if t["region"] == region]
@@ -122,34 +132,37 @@ with tab_new:
             pick = st.selectbox("Märchen", labels, key="new_tale")
             tale = options[labels.index(pick)]
             st.caption(f"Vorlage: {tale['origin']}. Status der Quelle: {tale['status']}.")
-            if tale["source"] == "wikisource":
-                hits = src.search_versions(tale["query"], "de")
-                if hits:
-                    version_title = st.radio("Welche Fassung?", [h["title"] for h in hits], key="new_version")
-                else:
-                    st.warning("Bei Wikisource wurde dazu nichts gefunden. Unten kannst du eine Gliederung erstellen oder eine eigene Vorlage einfügen.")
-            elif tale["source"] == "wikisource_en":
-                version_title, version_lang = tale["page"], "en"
+            version_title, version_lang = choose_version(tale, "new_version")
     else:
         query = st.text_input("Titel des Märchens", placeholder="Zum Beispiel Schneewittchen oder Mulan",
                               max_chars=120, key="q_title")
-        if query.strip():
-            hits = src.search_versions(f"{query.strip()} Märchen", "de")
-            lang = "de"
-            if not hits:
-                hits = src.search_versions(query.strip(), "en")
-                lang = "en"
-            if hits:
-                version_title = st.radio("Welche Fassung?", [h["title"] for h in hits], key="q_version")
-                version_lang = lang
-                tale = {"title": query.strip(), "region": "Andere Länder", "country": "",
-                        "source": "wikisource_en" if lang == "en" else "wikisource",
-                        "origin": f"Wikisource ({lang})", "status": "ungeprüft"}
+        q = query.strip()
+        if q:
+            local = [t for t in tales if q.lower() in t["title"].lower()]
+            if local:
+                labels = [f"{t['title']} ({t['country']})" for t in local]
+                pick = st.radio("Gefundene Märchen", labels, key="q_local")
+                tale = local[labels.index(pick)]
+                st.caption(f"Vorlage: {tale['origin']}.")
+                version_title, version_lang = choose_version(tale, "q_local_version")
             else:
-                st.warning("Zu diesem Titel wurde nichts gefunden. Unten kannst du eine Gliederung erstellen "
-                           "oder eine eigene Vorlage einfügen.")
-                tale = {"title": query.strip(), "region": "Andere Länder", "country": "",
-                        "source": "paste", "origin": "ohne Textvorlage", "status": "ungeprüft"}
+                hits = src.filter_hits(src.search_versions(f"{q} Märchen", "de"), q, strict=True)
+                lang = "de"
+                if not hits:
+                    hits = src.filter_hits(src.search_versions(q, "en"), q, strict=True)
+                    lang = "en"
+                if hits:
+                    st.caption("Nicht in der Liste. Treffer bei Wikisource, bitte die passende Seite wählen:")
+                    version_title = st.radio("Welche Fassung?", [h["title"] for h in hits], key="q_version")
+                    version_lang = lang
+                    tale = {"title": q, "region": "Andere Länder", "country": "",
+                            "source": "wikisource_en" if lang == "en" else "wikisource",
+                            "page": version_title, "origin": f"Wikisource ({lang})", "status": "ungeprüft"}
+                else:
+                    st.warning("Zu diesem Titel wurde nichts gefunden. Unten kannst du eine Gliederung erstellen "
+                               "oder eine eigene Vorlage einfügen.")
+                    tale = {"title": q, "region": "Andere Länder", "country": "",
+                            "source": "paste", "origin": "ohne Textvorlage", "status": "ungeprüft"}
 
     st.markdown("**Vorlage**")
     if st.button("Vorlage laden", disabled=tale is None or tale["source"] == "paste"):
