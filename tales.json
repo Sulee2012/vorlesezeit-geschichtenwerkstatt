@@ -6,7 +6,13 @@
   "source": "wikisource_en",
   "page": "Translation:Ballad of Mulan",
   "origin": "Ballade von Mulan, anonymes chinesisches Volkslied. Englische Übersetzung: Wikisource (CC BY-SA 3.0)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen",
+  "aliases": [
+   "Mulan",
+   "Mulan (Film)",
+   "Disney Mulan"
+  ]
  },
  {
   "region": "China",
@@ -15,7 +21,8 @@
   "source": "wikisource",
   "query": "Weiberworte trennen Fleisch und Bein Chinesische Volksmärchen Wilhelm",
   "origin": "Richard Wilhelm, Chinesische Volksmärchen (1914)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "China",
@@ -24,7 +31,8 @@
   "source": "wikisource",
   "query": "Die drei Reimer Chinesische Volksmärchen Wilhelm",
   "origin": "Richard Wilhelm, Chinesische Volksmärchen (1914)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "China",
@@ -33,7 +41,8 @@
   "source": "wikisource",
   "query": "Wie einer aus Gier nach dem Kleinen das Große verliert Chinesische Volksmärchen Wilhelm",
   "origin": "Richard Wilhelm, Chinesische Volksmärchen (1914)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "China",
@@ -42,7 +51,8 @@
   "source": "wikisource",
   "query": "Wer ist der Sünder? Chinesische Volksmärchen Wilhelm",
   "origin": "Richard Wilhelm, Chinesische Volksmärchen (1914)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "China",
@@ -51,7 +61,8 @@
   "source": "wikisource",
   "query": "Das Zauberfaß Chinesische Volksmärchen Wilhelm",
   "origin": "Richard Wilhelm, Chinesische Volksmärchen (1914)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "China",
@@ -60,7 +71,8 @@
   "source": "wikisource",
   "query": "Das Glückskind und das Unglückskind Chinesische Volksmärchen Wilhelm",
   "origin": "Richard Wilhelm, Chinesische Volksmärchen (1914)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "China",
@@ -69,7 +81,8 @@
   "source": "wikisource",
   "query": "Der neunköpfige Vogel Chinesische Volksmärchen Wilhelm",
   "origin": "Richard Wilhelm, Chinesische Volksmärchen (1914)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "China",
@@ -78,7 +91,8 @@
   "source": "wikisource",
   "query": "Die Höhle der Tiere Chinesische Volksmärchen Wilhelm",
   "origin": "Richard Wilhelm, Chinesische Volksmärchen (1914)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "China",
@@ -87,7 +101,8 @@
   "source": "wikisource",
   "query": "Der Panther Chinesische Volksmärchen Wilhelm",
   "origin": "Richard Wilhelm, Chinesische Volksmärchen (1914)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "China",
@@ -96,7 +111,8 @@
   "source": "wikisource",
   "query": "Das grosse Wasser Chinesische Volksmärchen Wilhelm",
   "origin": "Richard Wilhelm, Chinesische Volksmärchen (1914)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "China",
@@ -105,7 +121,8 @@
   "source": "wikisource",
   "query": "Der Fuchs und der Tiger Chinesische Volksmärchen Wilhelm",
   "origin": "Richard Wilhelm, Chinesische Volksmärchen (1914)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "China",
@@ -114,7 +131,8 @@
   "source": "wikisource",
   "query": "Des Tigers Lockspitzel Chinesische Volksmärchen Wilhelm",
   "origin": "Richard Wilhelm, Chinesische Volksmärchen (1914)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "China",
@@ -123,7 +141,8 @@
   "source": "wikisource",
   "query": "Der Fuchs und der Rabe Chinesische Volksmärchen Wilhelm",
   "origin": "Richard Wilhelm, Chinesische Volksmärchen (1914)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "China",
@@ -132,7 +151,8 @@
   "source": "wikisource",
   "query": "Warum Hund und Katze einander Feind sind Chinesische Volksmärchen Wilhelm",
   "origin": "Richard Wilhelm, Chinesische Volksmärchen (1914)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "China",
@@ -141,7 +161,8 @@
   "source": "wikisource",
   "query": "Die Menschwerdung der fünf Alten Chinesische Volksmärchen Wilhelm",
   "origin": "Richard Wilhelm, Chinesische Volksmärchen (1914)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "China",
@@ -150,7 +171,8 @@
   "source": "wikisource",
   "query": "Der Kuhhirt und die Spinnerin Chinesische Volksmärchen Wilhelm",
   "origin": "Richard Wilhelm, Chinesische Volksmärchen (1914)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "China",
@@ -159,7 +181,8 @@
   "source": "wikisource",
   "query": "Yang Oerlang Chinesische Volksmärchen Wilhelm",
   "origin": "Richard Wilhelm, Chinesische Volksmärchen (1914)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "China",
@@ -168,7 +191,8 @@
   "source": "wikisource",
   "query": "Notscha Chinesische Volksmärchen Wilhelm",
   "origin": "Richard Wilhelm, Chinesische Volksmärchen (1914)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "China",
@@ -177,7 +201,8 @@
   "source": "wikisource",
   "query": "Die Mondfee Chinesische Volksmärchen Wilhelm",
   "origin": "Richard Wilhelm, Chinesische Volksmärchen (1914)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "China",
@@ -186,7 +211,8 @@
   "source": "wikisource",
   "query": "Der Morgen- und der Abendstern Chinesische Volksmärchen Wilhelm",
   "origin": "Richard Wilhelm, Chinesische Volksmärchen (1914)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "China",
@@ -195,7 +221,8 @@
   "source": "wikisource",
   "query": "Das Mädchen mit dem Pferdekopf Chinesische Volksmärchen Wilhelm",
   "origin": "Richard Wilhelm, Chinesische Volksmärchen (1914)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "China",
@@ -204,7 +231,8 @@
   "source": "wikisource",
   "query": "Die Himmelskönigin Chinesische Volksmärchen Wilhelm",
   "origin": "Richard Wilhelm, Chinesische Volksmärchen (1914)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "China",
@@ -213,7 +241,8 @@
   "source": "wikisource",
   "query": "Nü Wa Chinesische Volksmärchen Wilhelm",
   "origin": "Richard Wilhelm, Chinesische Volksmärchen (1914)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "China",
@@ -222,7 +251,8 @@
   "source": "wikisource",
   "query": "Der Feuergott Chinesische Volksmärchen Wilhelm",
   "origin": "Richard Wilhelm, Chinesische Volksmärchen (1914)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "China",
@@ -231,7 +261,8 @@
   "source": "wikisource",
   "query": "Die drei waltenden Götter Chinesische Volksmärchen Wilhelm",
   "origin": "Richard Wilhelm, Chinesische Volksmärchen (1914)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "China",
@@ -240,7 +271,8 @@
   "source": "wikisource",
   "query": "Konfuzius Chinesische Volksmärchen Wilhelm",
   "origin": "Richard Wilhelm, Chinesische Volksmärchen (1914)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "China",
@@ -249,7 +281,8 @@
   "source": "wikisource",
   "query": "Der Kriegsgott Chinesische Volksmärchen Wilhelm",
   "origin": "Richard Wilhelm, Chinesische Volksmärchen (1914)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "China",
@@ -258,7 +291,8 @@
   "source": "wikisource",
   "query": "Die Heiligenscheine Chinesische Volksmärchen Wilhelm",
   "origin": "Richard Wilhelm, Chinesische Volksmärchen (1914)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "China",
@@ -267,7 +301,8 @@
   "source": "wikisource",
   "query": "Laotse Chinesische Volksmärchen Wilhelm",
   "origin": "Richard Wilhelm, Chinesische Volksmärchen (1914)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "China",
@@ -276,7 +311,8 @@
   "source": "wikisource",
   "query": "Der alte Mann Chinesische Volksmärchen Wilhelm",
   "origin": "Richard Wilhelm, Chinesische Volksmärchen (1914)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "China",
@@ -285,7 +321,8 @@
   "source": "wikisource",
   "query": "Die acht Unsterblichen Chinesische Volksmärchen Wilhelm",
   "origin": "Richard Wilhelm, Chinesische Volksmärchen (1914)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "China",
@@ -294,7 +331,8 @@
   "source": "wikisource",
   "query": "Die beiden Scholaren Chinesische Volksmärchen Wilhelm",
   "origin": "Richard Wilhelm, Chinesische Volksmärchen (1914)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "China",
@@ -303,7 +341,8 @@
   "source": "wikisource",
   "query": "Der Priester vom Lauschan Chinesische Volksmärchen Wilhelm",
   "origin": "Richard Wilhelm, Chinesische Volksmärchen (1914)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "China",
@@ -312,7 +351,8 @@
   "source": "wikisource",
   "query": "Der geizige Bauer Chinesische Volksmärchen Wilhelm",
   "origin": "Richard Wilhelm, Chinesische Volksmärchen (1914)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "China",
@@ -321,7 +361,8 @@
   "source": "wikisource",
   "query": "Strafe des Unglaubens Chinesische Volksmärchen Wilhelm",
   "origin": "Richard Wilhelm, Chinesische Volksmärchen (1914)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "China",
@@ -330,7 +371,8 @@
   "source": "wikisource",
   "query": "Morgenhimmel Chinesische Volksmärchen Wilhelm",
   "origin": "Richard Wilhelm, Chinesische Volksmärchen (1914)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "China",
@@ -339,7 +381,8 @@
   "source": "wikisource",
   "query": "Der König Mu von Dschou Chinesische Volksmärchen Wilhelm",
   "origin": "Richard Wilhelm, Chinesische Volksmärchen (1914)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "China",
@@ -348,7 +391,8 @@
   "source": "wikisource",
   "query": "Weibertreu Chinesische Volksmärchen Wilhelm",
   "origin": "Richard Wilhelm, Chinesische Volksmärchen (1914)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "China",
@@ -357,7 +401,8 @@
   "source": "wikisource",
   "query": "Der König von Huai Nan Chinesische Volksmärchen Wilhelm",
   "origin": "Richard Wilhelm, Chinesische Volksmärchen (1914)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "China",
@@ -366,7 +411,8 @@
   "source": "wikisource",
   "query": "Der alte Dschang Chinesische Volksmärchen Wilhelm",
   "origin": "Richard Wilhelm, Chinesische Volksmärchen (1914)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "China",
@@ -375,7 +421,8 @@
   "source": "wikisource",
   "query": "Der gütige Zauberer Chinesische Volksmärchen Wilhelm",
   "origin": "Richard Wilhelm, Chinesische Volksmärchen (1914)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "China",
@@ -384,7 +431,8 @@
   "source": "wikisource",
   "query": "Wie einer den Höllenfürsten beschimpfte Chinesische Volksmärchen Wilhelm",
   "origin": "Richard Wilhelm, Chinesische Volksmärchen (1914)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "China",
@@ -393,7 +441,8 @@
   "source": "wikisource",
   "query": "Wie Muliän seine Mutter aus der Hölle holte Chinesische Volksmärchen Wilhelm",
   "origin": "Richard Wilhelm, Chinesische Volksmärchen (1914)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "China",
@@ -402,7 +451,8 @@
   "source": "wikisource",
   "query": "Die Blumenelfen Chinesische Volksmärchen Wilhelm",
   "origin": "Richard Wilhelm, Chinesische Volksmärchen (1914)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "China",
@@ -411,7 +461,8 @@
   "source": "wikisource",
   "query": "Der Bergelf Chinesische Volksmärchen Wilhelm",
   "origin": "Richard Wilhelm, Chinesische Volksmärchen (1914)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "China",
@@ -420,7 +471,8 @@
   "source": "wikisource",
   "query": "Der Geist vom Wuliän-Berg Chinesische Volksmärchen Wilhelm",
   "origin": "Richard Wilhelm, Chinesische Volksmärchen (1914)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "China",
@@ -429,7 +481,8 @@
   "source": "wikisource",
   "query": "Der Rossberg-Geist Chinesische Volksmärchen Wilhelm",
   "origin": "Richard Wilhelm, Chinesische Volksmärchen (1914)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "China",
@@ -438,7 +491,8 @@
   "source": "wikisource",
   "query": "Der Ameisenkönig Chinesische Volksmärchen Wilhelm",
   "origin": "Richard Wilhelm, Chinesische Volksmärchen (1914)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "China",
@@ -447,7 +501,8 @@
   "source": "wikisource",
   "query": "Der kleine Jagdhund Chinesische Volksmärchen Wilhelm",
   "origin": "Richard Wilhelm, Chinesische Volksmärchen (1914)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "China",
@@ -456,7 +511,8 @@
   "source": "wikisource",
   "query": "Der Drache nach dem Winterschlaf Chinesische Volksmärchen Wilhelm",
   "origin": "Richard Wilhelm, Chinesische Volksmärchen (1914)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "China",
@@ -465,7 +521,8 @@
   "source": "wikisource",
   "query": "Die Geister des gelben Flusse Chinesische Volksmärchen Wilhelm",
   "origin": "Richard Wilhelm, Chinesische Volksmärchen (1914)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "China",
@@ -474,7 +531,8 @@
   "source": "wikisource",
   "query": "Die Drachenprinzessin Chinesische Volksmärchen Wilhelm",
   "origin": "Richard Wilhelm, Chinesische Volksmärchen (1914)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "China",
@@ -483,7 +541,8 @@
   "source": "wikisource",
   "query": "Hilfe in der Not Chinesische Volksmärchen Wilhelm",
   "origin": "Richard Wilhelm, Chinesische Volksmärchen (1914)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "China",
@@ -492,7 +551,8 @@
   "source": "wikisource",
   "query": "Die verstoßene Prinzessin Chinesische Volksmärchen Wilhelm",
   "origin": "Richard Wilhelm, Chinesische Volksmärchen (1914)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "China",
@@ -501,7 +561,8 @@
   "source": "wikisource",
   "query": "Das Fuchsloch Chinesische Volksmärchen Wilhelm",
   "origin": "Richard Wilhelm, Chinesische Volksmärchen (1914)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "China",
@@ -510,7 +571,8 @@
   "source": "wikisource",
   "query": "Fuchsfeuer Chinesische Volksmärchen Wilhelm",
   "origin": "Richard Wilhelm, Chinesische Volksmärchen (1914)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "China",
@@ -519,7 +581,8 @@
   "source": "wikisource",
   "query": "Der Fuchs und der Donner Chinesische Volksmärchen Wilhelm",
   "origin": "Richard Wilhelm, Chinesische Volksmärchen (1914)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "China",
@@ -528,7 +591,8 @@
   "source": "wikisource",
   "query": "Der freundliche und der schlimme Fuchs Chinesische Volksmärchen Wilhelm",
   "origin": "Richard Wilhelm, Chinesische Volksmärchen (1914)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "China",
@@ -537,7 +601,8 @@
   "source": "wikisource",
   "query": "Der große Vater Hu Chinesische Volksmärchen Wilhelm",
   "origin": "Richard Wilhelm, Chinesische Volksmärchen (1914)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "China",
@@ -546,7 +611,8 @@
   "source": "wikisource",
   "query": "Die sprechenden Silberfüchse Chinesische Volksmärchen Wilhelm",
   "origin": "Richard Wilhelm, Chinesische Volksmärchen (1914)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "China",
@@ -555,7 +621,8 @@
   "source": "wikisource",
   "query": "Der Scherge Chinesische Volksmärchen Wilhelm",
   "origin": "Richard Wilhelm, Chinesische Volksmärchen (1914)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "China",
@@ -564,7 +631,8 @@
   "source": "wikisource",
   "query": "Die gefährliche Belohnung Chinesische Volksmärchen Wilhelm",
   "origin": "Richard Wilhelm, Chinesische Volksmärchen (1914)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "China",
@@ -573,7 +641,8 @@
   "source": "wikisource",
   "query": "Die Rache Chinesische Volksmärchen Wilhelm",
   "origin": "Richard Wilhelm, Chinesische Volksmärchen (1914)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "China",
@@ -582,7 +651,8 @@
   "source": "wikisource",
   "query": "Der Geisterseher Chinesische Volksmärchen Wilhelm",
   "origin": "Richard Wilhelm, Chinesische Volksmärchen (1914)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "China",
@@ -591,7 +661,8 @@
   "source": "wikisource",
   "query": "Die Geister der Erhängten Chinesische Volksmärchen Wilhelm",
   "origin": "Richard Wilhelm, Chinesische Volksmärchen (1914)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "China",
@@ -600,7 +671,8 @@
   "source": "wikisource",
   "query": "Gespenstergeschichten Chinesische Volksmärchen Wilhelm",
   "origin": "Richard Wilhelm, Chinesische Volksmärchen (1914)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "China",
@@ -609,7 +681,8 @@
   "source": "wikisource",
   "query": "Das tote Mädchen Chinesische Volksmärchen Wilhelm",
   "origin": "Richard Wilhelm, Chinesische Volksmärchen (1914)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "China",
@@ -618,7 +691,8 @@
   "source": "wikisource",
   "query": "Der unartige Knabe Chinesische Volksmärchen Wilhelm",
   "origin": "Richard Wilhelm, Chinesische Volksmärchen (1914)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "China",
@@ -627,7 +701,8 @@
   "source": "wikisource",
   "query": "Bestrafte Habgier Chinesische Volksmärchen Wilhelm",
   "origin": "Richard Wilhelm, Chinesische Volksmärchen (1914)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "China",
@@ -636,7 +711,8 @@
   "source": "wikisource",
   "query": "Die Nacht auf dem Schlachtfeld Chinesische Volksmärchen Wilhelm",
   "origin": "Richard Wilhelm, Chinesische Volksmärchen (1914)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "China",
@@ -645,7 +721,8 @@
   "source": "wikisource",
   "query": "Die Grabschänder Chinesische Volksmärchen Wilhelm",
   "origin": "Richard Wilhelm, Chinesische Volksmärchen (1914)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "China",
@@ -654,7 +731,8 @@
   "source": "wikisource",
   "query": "Go Schu Han Chinesische Volksmärchen Wilhelm",
   "origin": "Richard Wilhelm, Chinesische Volksmärchen (1914)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "China",
@@ -663,7 +741,8 @@
   "source": "wikisource",
   "query": "Die verwandelte Frau Chinesische Volksmärchen Wilhelm",
   "origin": "Richard Wilhelm, Chinesische Volksmärchen (1914)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "China",
@@ -672,7 +751,8 @@
   "source": "wikisource",
   "query": "Das Oger-Reich Chinesische Volksmärchen Wilhelm",
   "origin": "Richard Wilhelm, Chinesische Volksmärchen (1914)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "China",
@@ -681,7 +761,8 @@
   "source": "wikisource",
   "query": "Das geraubte Mädchen Chinesische Volksmärchen Wilhelm",
   "origin": "Richard Wilhelm, Chinesische Volksmärchen (1914)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "China",
@@ -690,7 +771,8 @@
   "source": "wikisource",
   "query": "Der fliegende Oger Chinesische Volksmärchen Wilhelm",
   "origin": "Richard Wilhelm, Chinesische Volksmärchen (1914)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "China",
@@ -699,7 +781,8 @@
   "source": "wikisource",
   "query": "Giftmischen Chinesische Volksmärchen Wilhelm",
   "origin": "Richard Wilhelm, Chinesische Volksmärchen (1914)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "China",
@@ -708,7 +791,8 @@
   "source": "wikisource",
   "query": "Schwarze Künste Chinesische Volksmärchen Wilhelm",
   "origin": "Richard Wilhelm, Chinesische Volksmärchen (1914)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "China",
@@ -717,7 +801,8 @@
   "source": "wikisource",
   "query": "Das treue Mädchen Chinesische Volksmärchen Wilhelm",
   "origin": "Richard Wilhelm, Chinesische Volksmärchen (1914)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "China",
@@ -726,7 +811,8 @@
   "source": "wikisource",
   "query": "Die bemalte Haut Chinesische Volksmärchen Wilhelm",
   "origin": "Richard Wilhelm, Chinesische Volksmärchen (1914)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "China",
@@ -735,7 +821,8 @@
   "source": "wikisource",
   "query": "Die Sekte vom weißen Lotos Chinesische Volksmärchen Wilhelm",
   "origin": "Richard Wilhelm, Chinesische Volksmärchen (1914)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "China",
@@ -744,7 +831,8 @@
   "source": "wikisource",
   "query": "Die drei Übel Chinesische Volksmärchen Wilhelm",
   "origin": "Richard Wilhelm, Chinesische Volksmärchen (1914)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "China",
@@ -753,7 +841,8 @@
   "source": "wikisource",
   "query": "Wie über zwei Pfirsichen drei Helden zu Tode kamen Chinesische Volksmärchen Wilhelm",
   "origin": "Richard Wilhelm, Chinesische Volksmärchen (1914)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "China",
@@ -762,7 +851,8 @@
   "source": "wikisource",
   "query": "Wie das Heiraten des Flußgotts aufhörte Chinesische Volksmärchen Wilhelm",
   "origin": "Richard Wilhelm, Chinesische Volksmärchen (1914)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "China",
@@ -771,7 +861,8 @@
   "source": "wikisource",
   "query": "Dschang Liang Chinesische Volksmärchen Wilhelm",
   "origin": "Richard Wilhelm, Chinesische Volksmärchen (1914)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "China",
@@ -780,7 +871,8 @@
   "source": "wikisource",
   "query": "Der alte Drachenbart Chinesische Volksmärchen Wilhelm",
   "origin": "Richard Wilhelm, Chinesische Volksmärchen (1914)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "China",
@@ -789,7 +881,8 @@
   "source": "wikisource",
   "query": "Wie der Molo die Rosenrot stahl Chinesische Volksmärchen Wilhelm",
   "origin": "Richard Wilhelm, Chinesische Volksmärchen (1914)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "China",
@@ -798,7 +891,8 @@
   "source": "wikisource",
   "query": "Die golden Büchse Chinesische Volksmärchen Wilhelm",
   "origin": "Richard Wilhelm, Chinesische Volksmärchen (1914)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "China",
@@ -807,7 +901,8 @@
   "source": "wikisource",
   "query": "Yang Gui Fe Chinesische Volksmärchen Wilhelm",
   "origin": "Richard Wilhelm, Chinesische Volksmärchen (1914)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "China",
@@ -816,7 +911,8 @@
   "source": "wikisource",
   "query": "Der Arzt Chinesische Volksmärchen Wilhelm",
   "origin": "Richard Wilhelm, Chinesische Volksmärchen (1914)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "China",
@@ -825,7 +921,8 @@
   "source": "wikisource",
   "query": "Der Mönch am Yangtsekiang Chinesische Volksmärchen Wilhelm",
   "origin": "Richard Wilhelm, Chinesische Volksmärchen (1914)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "China",
@@ -834,7 +931,8 @@
   "source": "wikisource",
   "query": "Der herzlose Gatte Chinesische Volksmärchen Wilhelm",
   "origin": "Richard Wilhelm, Chinesische Volksmärchen (1914)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "China",
@@ -843,7 +941,8 @@
   "source": "wikisource",
   "query": "Die schöne Giauna Chinesische Volksmärchen Wilhelm",
   "origin": "Richard Wilhelm, Chinesische Volksmärchen (1914)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "China",
@@ -852,7 +951,8 @@
   "source": "wikisource",
   "query": "Ying Ning oder die lachende Schönheit Chinesische Volksmärchen Wilhelm",
   "origin": "Richard Wilhelm, Chinesische Volksmärchen (1914)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "China",
@@ -861,7 +961,8 @@
   "source": "wikisource",
   "query": "Die Froschprinzessin Chinesische Volksmärchen Wilhelm",
   "origin": "Richard Wilhelm, Chinesische Volksmärchen (1914)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "China",
@@ -870,7 +971,8 @@
   "source": "wikisource",
   "query": "Abendrot Chinesische Volksmärchen Wilhelm",
   "origin": "Richard Wilhelm, Chinesische Volksmärchen (1914)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "China",
@@ -879,7 +981,8 @@
   "source": "wikisource",
   "query": "Edelweiß Chinesische Volksmärchen Wilhelm",
   "origin": "Richard Wilhelm, Chinesische Volksmärchen (1914)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "China",
@@ -888,7 +991,8 @@
   "source": "wikisource",
   "query": "Das Heimweh Chinesische Volksmärchen Wilhelm",
   "origin": "Richard Wilhelm, Chinesische Volksmärchen (1914)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "China",
@@ -897,7 +1001,8 @@
   "source": "wikisource",
   "query": "Der Affe Sun Wu Kung Chinesische Volksmärchen Wilhelm",
   "origin": "Richard Wilhelm, Chinesische Volksmärchen (1914)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "Europa",
@@ -906,7 +1011,8 @@
   "source": "wikisource",
   "query": "Hänsel und Gretel Grimm Kinder- und Hausmärchen",
   "origin": "Brüder Grimm, Kinder- und Hausmärchen",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "Europa",
@@ -915,7 +1021,8 @@
   "source": "wikisource",
   "query": "Rotkäppchen Grimm Kinder- und Hausmärchen",
   "origin": "Brüder Grimm, Kinder- und Hausmärchen",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "Europa",
@@ -924,7 +1031,8 @@
   "source": "wikisource",
   "query": "Schneewittchen Grimm Kinder- und Hausmärchen",
   "origin": "Brüder Grimm, Kinder- und Hausmärchen",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "Europa",
@@ -933,7 +1041,8 @@
   "source": "wikisource",
   "query": "Aschenputtel Grimm Kinder- und Hausmärchen",
   "origin": "Brüder Grimm, Kinder- und Hausmärchen",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "Europa",
@@ -942,7 +1051,8 @@
   "source": "wikisource",
   "query": "Dornröschen Grimm Kinder- und Hausmärchen",
   "origin": "Brüder Grimm, Kinder- und Hausmärchen",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "Europa",
@@ -951,7 +1061,8 @@
   "source": "wikisource",
   "query": "Rapunzel Grimm Kinder- und Hausmärchen",
   "origin": "Brüder Grimm, Kinder- und Hausmärchen",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "Europa",
@@ -960,7 +1071,8 @@
   "source": "wikisource",
   "query": "Rumpelstilzchen Grimm Kinder- und Hausmärchen",
   "origin": "Brüder Grimm, Kinder- und Hausmärchen",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "Europa",
@@ -969,7 +1081,8 @@
   "source": "wikisource",
   "query": "Der Froschkönig Grimm Kinder- und Hausmärchen",
   "origin": "Brüder Grimm, Kinder- und Hausmärchen",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "Europa",
@@ -978,7 +1091,8 @@
   "source": "wikisource",
   "query": "Frau Holle Grimm Kinder- und Hausmärchen",
   "origin": "Brüder Grimm, Kinder- und Hausmärchen",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "Europa",
@@ -987,7 +1101,8 @@
   "source": "wikisource",
   "query": "Die Bremer Stadtmusikanten Grimm Kinder- und Hausmärchen",
   "origin": "Brüder Grimm, Kinder- und Hausmärchen",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "Europa",
@@ -996,7 +1111,8 @@
   "source": "wikisource",
   "query": "Der Wolf und die sieben jungen Geißlein Grimm Kinder- und Hausmärchen",
   "origin": "Brüder Grimm, Kinder- und Hausmärchen",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "Europa",
@@ -1005,7 +1121,8 @@
   "source": "wikisource",
   "query": "Die sieben Raben Grimm Kinder- und Hausmärchen",
   "origin": "Brüder Grimm, Kinder- und Hausmärchen",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "Europa",
@@ -1014,7 +1131,8 @@
   "source": "wikisource",
   "query": "Die Gänsemagd Grimm Kinder- und Hausmärchen",
   "origin": "Brüder Grimm, Kinder- und Hausmärchen",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "Europa",
@@ -1023,7 +1141,8 @@
   "source": "wikisource",
   "query": "Die goldene Gans Grimm Kinder- und Hausmärchen",
   "origin": "Brüder Grimm, Kinder- und Hausmärchen",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "Europa",
@@ -1032,7 +1151,8 @@
   "source": "wikisource",
   "query": "Die Sterntaler Grimm Kinder- und Hausmärchen",
   "origin": "Brüder Grimm, Kinder- und Hausmärchen",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "Europa",
@@ -1041,7 +1161,8 @@
   "source": "wikisource",
   "query": "Schneeweißchen und Rosenrot Grimm Kinder- und Hausmärchen",
   "origin": "Brüder Grimm, Kinder- und Hausmärchen",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "Europa",
@@ -1050,7 +1171,8 @@
   "source": "wikisource",
   "query": "König Drosselbart Grimm Kinder- und Hausmärchen",
   "origin": "Brüder Grimm, Kinder- und Hausmärchen",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "Europa",
@@ -1059,7 +1181,8 @@
   "source": "wikisource",
   "query": "Der Fischer und seine Frau Grimm Kinder- und Hausmärchen",
   "origin": "Brüder Grimm, Kinder- und Hausmärchen",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "Europa",
@@ -1068,7 +1191,8 @@
   "source": "wikisource",
   "query": "Die weiße Schlange Grimm Kinder- und Hausmärchen",
   "origin": "Brüder Grimm, Kinder- und Hausmärchen",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "Europa",
@@ -1077,7 +1201,8 @@
   "source": "wikisource",
   "query": "Das tapfere Schneiderlein Grimm Kinder- und Hausmärchen",
   "origin": "Brüder Grimm, Kinder- und Hausmärchen",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "Europa",
@@ -1086,7 +1211,8 @@
   "source": "wikisource",
   "query": "Der Eisenhans Grimm Kinder- und Hausmärchen",
   "origin": "Brüder Grimm, Kinder- und Hausmärchen",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "Europa",
@@ -1096,7 +1222,8 @@
   "book_id": 29021,
   "heading": "LITTLE RED RIDING-HOOD",
   "origin": "Charles Perrault, Fairy Tales (Gutenberg 29021, englisch; Übersetzer J. E. Mansion / R. Samber)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "Europa",
@@ -1106,7 +1233,8 @@
   "book_id": 29021,
   "heading": "THE FAIRY",
   "origin": "Charles Perrault, Fairy Tales (Gutenberg 29021, englisch; Übersetzer J. E. Mansion / R. Samber)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "Europa",
@@ -1116,7 +1244,8 @@
   "book_id": 29021,
   "heading": "BLUE BEARD",
   "origin": "Charles Perrault, Fairy Tales (Gutenberg 29021, englisch; Übersetzer J. E. Mansion / R. Samber)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "Europa",
@@ -1126,7 +1255,8 @@
   "book_id": 29021,
   "heading": "SLEEPING BEAUTY",
   "origin": "Charles Perrault, Fairy Tales (Gutenberg 29021, englisch; Übersetzer J. E. Mansion / R. Samber)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "Europa",
@@ -1136,7 +1266,8 @@
   "book_id": 29021,
   "heading": "PUSS IN BOOTS",
   "origin": "Charles Perrault, Fairy Tales (Gutenberg 29021, englisch; Übersetzer J. E. Mansion / R. Samber)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "Europa",
@@ -1146,7 +1277,8 @@
   "book_id": 29021,
   "heading": "CINDERILLA",
   "origin": "Charles Perrault, Fairy Tales (Gutenberg 29021, englisch; Übersetzer J. E. Mansion / R. Samber)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "Europa",
@@ -1156,7 +1288,8 @@
   "book_id": 29021,
   "heading": "RIQUET",
   "origin": "Charles Perrault, Fairy Tales (Gutenberg 29021, englisch; Übersetzer J. E. Mansion / R. Samber)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "Europa",
@@ -1166,7 +1299,8 @@
   "book_id": 29021,
   "heading": "LITTLE THUMB",
   "origin": "Charles Perrault, Fairy Tales (Gutenberg 29021, englisch; Übersetzer J. E. Mansion / R. Samber)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "Europa",
@@ -1176,7 +1310,8 @@
   "book_id": 29021,
   "heading": "RIDICULOUS WISHES",
   "origin": "Charles Perrault, Fairy Tales (Gutenberg 29021, englisch; Übersetzer J. E. Mansion / R. Samber)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "Europa",
@@ -1186,7 +1321,8 @@
   "book_id": 29021,
   "heading": "DONKEY-SKIN",
   "origin": "Charles Perrault, Fairy Tales (Gutenberg 29021, englisch; Übersetzer J. E. Mansion / R. Samber)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "Europa",
@@ -1196,7 +1332,8 @@
   "book_id": 1597,
   "heading": "EMPEROR'S NEW CLOTHES",
   "origin": "H. C. Andersen, Fairy Tales (Gutenberg 1597, englisch; Übersetzer nicht angegeben, Rechte prüfen)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Kunstmärchen"
  },
  {
   "region": "Europa",
@@ -1206,7 +1343,8 @@
   "book_id": 1597,
   "heading": "SWINEHERD",
   "origin": "H. C. Andersen, Fairy Tales (Gutenberg 1597, englisch; Übersetzer nicht angegeben, Rechte prüfen)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Kunstmärchen"
  },
  {
   "region": "Europa",
@@ -1216,7 +1354,8 @@
   "book_id": 1597,
   "heading": "REAL PRINCESS",
   "origin": "H. C. Andersen, Fairy Tales (Gutenberg 1597, englisch; Übersetzer nicht angegeben, Rechte prüfen)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Kunstmärchen"
  },
  {
   "region": "Europa",
@@ -1226,7 +1365,8 @@
   "book_id": 1597,
   "heading": "FIR TREE",
   "origin": "H. C. Andersen, Fairy Tales (Gutenberg 1597, englisch; Übersetzer nicht angegeben, Rechte prüfen)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Kunstmärchen"
  },
  {
   "region": "Europa",
@@ -1236,7 +1376,8 @@
   "book_id": 1597,
   "heading": "SNOW QUEEN",
   "origin": "H. C. Andersen, Fairy Tales (Gutenberg 1597, englisch; Übersetzer nicht angegeben, Rechte prüfen)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Kunstmärchen"
  },
  {
   "region": "Europa",
@@ -1246,7 +1387,8 @@
   "book_id": 1597,
   "heading": "SHADOW",
   "origin": "H. C. Andersen, Fairy Tales (Gutenberg 1597, englisch; Übersetzer nicht angegeben, Rechte prüfen)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Kunstmärchen"
  },
  {
   "region": "Europa",
@@ -1256,7 +1398,8 @@
   "book_id": 1597,
   "heading": "LITTLE MATCH GIRL",
   "origin": "H. C. Andersen, Fairy Tales (Gutenberg 1597, englisch; Übersetzer nicht angegeben, Rechte prüfen)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Kunstmärchen"
  },
  {
   "region": "Europa",
@@ -1266,7 +1409,8 @@
   "book_id": 1597,
   "heading": "RED SHOES",
   "origin": "H. C. Andersen, Fairy Tales (Gutenberg 1597, englisch; Übersetzer nicht angegeben, Rechte prüfen)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Kunstmärchen"
  },
  {
   "region": "Japan",
@@ -1276,7 +1420,8 @@
   "book_id": 4018,
   "heading": "Momotaro",
   "origin": "Yei Theodora Ozaki, Japanese Fairy Tales (Gutenberg 4018, englisch)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "Japan",
@@ -1286,7 +1431,8 @@
   "book_id": 4018,
   "heading": "Urashima",
   "origin": "Yei Theodora Ozaki, Japanese Fairy Tales (Gutenberg 4018, englisch)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "Japan",
@@ -1296,7 +1442,8 @@
   "book_id": 4018,
   "heading": "Tongue-Cut Sparrow",
   "origin": "Yei Theodora Ozaki, Japanese Fairy Tales (Gutenberg 4018, englisch)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "Japan",
@@ -1306,7 +1453,8 @@
   "book_id": 4018,
   "heading": "Kintaro",
   "origin": "Yei Theodora Ozaki, Japanese Fairy Tales (Gutenberg 4018, englisch)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "Andere Länder",
@@ -1316,7 +1464,8 @@
   "book_search": "Indian Fairy Tales Jacobs",
   "heading": "Tiger, the Brahman",
   "origin": "Joseph Jacobs, Indian Fairy Tales (1892, englisch)",
-  "status": "ungeprüft"
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
  },
  {
   "region": "Andere Länder",
@@ -1326,6 +1475,198 @@
   "book_search": "Indian Fairy Tales Jacobs",
   "heading": "Lion and the Crane",
   "origin": "Joseph Jacobs, Indian Fairy Tales (1892, englisch)",
+  "status": "ungeprüft",
+  "world": "Volksmärchen"
+ },
+ {
+  "region": "Europa",
+  "country": "Italien",
+  "world": "Verfilmungen und Adaptionen",
+  "title": "Fanta-Ghirò, persona bella (Vorlage zu „Prinzessin Fantaghirò“)",
+  "source": "wikisource_it",
+  "page": "Sessanta novelle popolari montalesi/XXVIII",
+  "aliases": [
+   "Fantaghirò",
+   "Fantaghiro",
+   "Prinzessin Fantaghirò",
+   "Fanta-Ghirò",
+   "Fanta Ghiro"
+  ],
+  "origin": "Gherardo Nerucci, Sessanta novelle popolari montalesi (1880), erzählt von Luisa Ginanni, Wikisource (it). Die Fernsehreihe von Lamberto Bava (ab 1991) ist geschützt und nicht die Vorlage.",
   "status": "ungeprüft"
+ },
+ {
+  "region": "China",
+  "country": "China",
+  "world": "Lehrgeschichten und Weisheiten",
+  "title": "Die Eisenstange wird zur Nadel (Li Bai und die alte Frau)",
+  "source": "text",
+  "aliases": [
+   "Eiserner Stab wird zur Nadel",
+   "Eisenstange zur Nadel schleifen",
+   "tie chu mo cheng zhen",
+   "铁杵磨成针",
+   "Li Bai alte Frau"
+  ],
+  "saying": "铁杵磨成针 (tiě chǔ mó chéng zhēn): Mit Ausdauer wird aus einem Eisenstab eine Nadel.",
+  "lesson": "Ausdauer",
+  "origin": "Zhu Mu, Fangyu Shenglan (Südliche Song-Zeit), Eintrag „Mozhen-Bach“",
+  "text": "Originaltext (Zhu Mu, Fangyu Shenglan): 磨针溪，在象耳山下。世传李太白读书山中，未成，弃去。过是溪，逢老媪方磨铁杵。问之，曰：“欲作针。”太白感其意，还卒业。媪自言姓武。今溪旁有武氏岩。\n\nInhalt: Der spätere Dichter Li Bai (Li Taibai) studiert als junger Mann in den Bergen unter dem Berg Xiang'er, gibt aber auf, bevor er fertig ist, und geht fort. Am Bach unterhalb des Berges trifft er eine alte Frau, die einen eisernen Stößel schleift. Er fragt, was sie tue. Sie antwortet, sie wolle eine Nadel daraus machen. Li Bai ist von ihrer Haltung bewegt, kehrt um und beendet sein Studium. Die Frau sagt von sich, sie heiße Wu. Neben dem Bach liegt bis heute der Wu-Felsen.",
+  "status": "Zusammenfassung ungeprüft"
+ },
+ {
+  "region": "China",
+  "country": "China",
+  "world": "Lehrgeschichten und Weisheiten",
+  "title": "Der törichte Alte versetzt die Berge (Yugong)",
+  "source": "text",
+  "aliases": [
+   "Yugong versetzt Berge",
+   "愚公移山",
+   "Yu Gong"
+  ],
+  "saying": "愚公移山 (yúgōng yí shān): Der Alte versetzt die Berge.",
+  "lesson": "Beharrlichkeit",
+  "origin": "Liezi, Kapitel „Tang Wen“",
+  "text": "Der fast neunzigjährige Yugong wohnt vor zwei riesigen Bergen, Taihang und Wangwu, die ihm den Weg versperren. Er beschließt, sie mit Söhnen und Enkeln abzutragen und die Erde ans Meer zu tragen. Ein Weg hin und zurück dauert ein Jahr. Der kluge Alte Zhisou lacht ihn aus. Yugong antwortet, er werde sterben, aber Söhne und Enkel folgten ihm, und die Berge wüchsen nicht mehr. Die Berggeister erschrecken und klagen beim Himmelskaiser. Der ist von Yugongs Entschlossenheit bewegt und lässt die Berge von zwei Göttern fortschaffen.",
+  "status": "Zusammenfassung ungeprüft"
+ },
+ {
+  "region": "China",
+  "country": "China",
+  "world": "Lehrgeschichten und Weisheiten",
+  "title": "Der Bauer wartet am Baumstumpf",
+  "source": "text",
+  "aliases": [
+   "Warten auf den Hasen",
+   "守株待兔",
+   "Hase und Baumstumpf"
+  ],
+  "saying": "守株待兔 (shǒu zhū dài tù): Am Baumstumpf auf den Hasen warten.",
+  "lesson": "Nicht auf den Zufall verlassen",
+  "origin": "Han Feizi, Kapitel „Wudu“",
+  "text": "Ein Bauer im Reich Song pflügt sein Feld. Ein Hase rennt in vollem Lauf gegen einen Baumstumpf, bricht sich das Genick und stirbt. Der Bauer nimmt ihn mit. Von da an legt er den Pflug beiseite und sitzt am Stumpf, um auf den nächsten Hasen zu warten. Es kommt keiner mehr, das Feld verwildert, und ganz Song lacht über ihn.",
+  "status": "Zusammenfassung ungeprüft"
+ },
+ {
+  "region": "China",
+  "country": "China",
+  "world": "Lehrgeschichten und Weisheiten",
+  "title": "Die Schlange mit den Füßen",
+  "source": "text",
+  "aliases": [
+   "Schlange mit Füßen",
+   "画蛇添足",
+   "Schlange Füße malen"
+  ],
+  "saying": "画蛇添足 (huà shé tiān zú): Der Schlange Füße dazumalen.",
+  "lesson": "Nicht übertreiben",
+  "origin": "Zhanguoce (Die Anekdoten der Streitenden Reiche)",
+  "text": "Ein Herr gibt seinen Dienern einen Krug Wein, der für alle zu wenig ist. Sie vereinbaren, dass der Wein dem gehört, der zuerst eine Schlange auf den Boden zeichnet. Einer ist als Erster fertig, greift den Krug und malt, um anzugeben, der Schlange noch Füße dazu. Da ist ein anderer fertig, nimmt ihm den Krug weg und sagt, eine Schlange habe keine Füße. Er trinkt den Wein, und der erste Diener steht mit leeren Händen da.",
+  "status": "Zusammenfassung ungeprüft"
+ },
+ {
+  "region": "China",
+  "country": "China",
+  "world": "Lehrgeschichten und Weisheiten",
+  "title": "Das Schaf und der Stall",
+  "source": "text",
+  "aliases": [
+   "Schafstall reparieren",
+   "亡羊补牢",
+   "Nach dem Verlust den Stall flicken"
+  ],
+  "saying": "亡羊补牢 (wáng yáng bǔ láo): Nach dem Verlust der Schafe den Stall flicken.",
+  "lesson": "Fehler einsehen und beheben",
+  "origin": "Zhanguoce (Die Anekdoten der Streitenden Reiche)",
+  "text": "Ein Mann hält Schafe. Eines Morgens fehlt ein Schaf, ein Loch im Stall hat einen Wolf hineingelassen. Der Nachbar rät ihm, das Loch zu flicken. Der Mann winkt ab, es sei ja schon geschehen. Am nächsten Morgen fehlt wieder ein Schaf. Jetzt bereut er es und stopft das Loch. Von da an bleibt die Herde vollzählig.",
+  "status": "Zusammenfassung ungeprüft"
+ },
+ {
+  "region": "China",
+  "country": "China",
+  "world": "Lehrgeschichten und Weisheiten",
+  "title": "Herr Ye und der Drache",
+  "source": "text",
+  "aliases": [
+   "Herr Ye liebt Drachen",
+   "叶公好龙",
+   "Ye Gong"
+  ],
+  "saying": "叶公好龙 (yè gōng hào lóng): Herr Ye liebt Drachen.",
+  "lesson": "Echtheit statt Schein",
+  "origin": "Liu Xiang, Xin Xu",
+  "text": "Herr Ye erzählt jedem, wie sehr er Drachen liebt. Er lässt sie auf Becher, Wände, Balken und Türen malen und schnitzen. Der echte Drache hört davon und besucht ihn. Er steckt den Kopf durchs Fenster, der Schwanz liegt in der Halle. Herr Ye wird bleich vor Angst und flieht. Er liebte nur das Bild des Drachen und nicht den Drachen selbst.",
+  "status": "Zusammenfassung ungeprüft"
+ },
+ {
+  "region": "China",
+  "country": "China",
+  "world": "Lehrgeschichten und Weisheiten",
+  "title": "Der Bauer und die Setzlinge",
+  "source": "text",
+  "aliases": [
+   "Setzlinge ziehen",
+   "拔苗助长",
+   "Sprossen ziehen"
+  ],
+  "saying": "拔苗助长 (bá miáo zhù zhǎng): Am Setzling ziehen, damit er schneller wächst.",
+  "lesson": "Geduld",
+  "origin": "Mengzi (Mencius), Kapitel „Gongsun Chou“",
+  "text": "Ein Bauer im Reich Song sorgt sich, dass seine Setzlinge so langsam wachsen. Er zieht jeden Halm ein Stück nach oben. Erschöpft kommt er nach Hause und erzählt stolz, er habe den Setzlingen geholfen zu wachsen. Sein Sohn läuft zum Feld und findet alle Halme verwelkt.",
+  "status": "Zusammenfassung ungeprüft"
+ },
+ {
+  "region": "China",
+  "country": "China",
+  "world": "Lehrgeschichten und Weisheiten",
+  "title": "Der Frosch im Brunnen",
+  "source": "text",
+  "aliases": [
+   "Frosch im Brunnen",
+   "井底之蛙",
+   "Frosch und Schildkröte"
+  ],
+  "saying": "井底之蛙 (jǐng dǐ zhī wā): Der Frosch am Grund des Brunnens.",
+  "lesson": "Weitblick und Bescheidenheit",
+  "origin": "Zhuangzi, Kapitel „Herbstfluten“",
+  "text": "Ein Frosch lebt in einem alten Brunnen und hält ihn für die ganze Welt. Er prahlt vor einer Schildkröte aus dem Ostmeer und lädt sie ein hineinzusteigen. Schon beim ersten Versuch klemmt sie sich das Bein ein. Sie erzählt ihm vom Meer, das Tausende Meilen breit und unermesslich tief ist und weder bei Flut noch bei Dürre seinen Stand ändert. Der Frosch ist sprachlos und schämt sich.",
+  "status": "Zusammenfassung ungeprüft"
+ },
+ {
+  "region": "Japan",
+  "country": "Japan",
+  "world": "Lehrgeschichten und Weisheiten",
+  "title": "Der Spinnenfaden (Kumo no ito)",
+  "source": "text",
+  "aliases": [
+   "Spinnenfaden",
+   "蜘蛛の糸",
+   "Kumo no ito",
+   "Kandata"
+  ],
+  "saying": "蜘蛛の糸 (kumo no ito): Der Spinnenfaden.",
+  "lesson": "Selbstsucht und Mitgefühl",
+  "origin": "Akutagawa Ryūnosuke, Kumo no ito (1918)",
+  "text": "Buddha wandelt am Lotosteich im Paradies und sieht durch das Wasser hinab in die Hölle. Dort quält sich der Räuber Kandata, der viel Böses getan hat, aber einmal eine Spinne verschont hat. Buddha lässt einen silbernen Spinnenfaden zu ihm hinab. Kandata klettert hinauf und sieht bald unter sich Tausende Sünder am Faden hängen. Aus Angst, der Faden reiße, schreit er, der Faden gehöre ihm, und sie sollten loslassen. In diesem Augenblick reißt der Faden über ihm, und er stürzt zurück. Buddha sieht es mit traurigem Gesicht und wandelt weiter.",
+  "status": "Zusammenfassung ungeprüft"
+ },
+ {
+  "region": "Andere Länder",
+  "country": "Korea",
+  "world": "Lehrgeschichten und Weisheiten",
+  "title": "Heungbu und Nolbu",
+  "source": "text",
+  "aliases": [
+   "Heungbu",
+   "흥부전",
+   "Heungbujeon",
+   "Nolbu"
+  ],
+  "saying": "흥부전 (Heungbujeon): Die Geschichte von Heungbu.",
+  "lesson": "Güte und Gier",
+  "origin": "Koreanische Volkserzählung und Pansori-Roman (Joseon-Zeit), Fassungen unterscheiden sich",
+  "text": "Nolbu, der ältere Bruder, ist reich und geizig, behält das ganze Erbe und wirft seinen armen, gutherzigen Bruder Heungbu mit seinen vielen Kindern hinaus. Heungbu pflegt eine junge Schwalbe mit gebrochenem Bein gesund. Im Frühling bringt sie ihm einen Kürbiskern, und die Kürbisse spenden Schätze und Reis. Der neidische Nolbu bricht einer Schwalbe absichtlich das Bein und verbindet es. Aus seinen Kürbissen kommen Unheil und Dämonen, die sein Vermögen fordern und ihn ruinieren. Heungbu nimmt den Bruder trotzdem auf, und Nolbu bereut.",
+  "status": "Zusammenfassung ungeprüft"
  }
 ]
