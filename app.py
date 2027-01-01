@@ -110,6 +110,7 @@ with tab_new:
 
     tale = None
     version_title = ""
+    version_lang = "de"
 
     if mode == "Aus der Liste":
         region = st.selectbox("Rubrik", REGIONS, key="new_region")
@@ -122,43 +123,54 @@ with tab_new:
             tale = options[labels.index(pick)]
             st.caption(f"Vorlage: {tale['origin']}. Status der Quelle: {tale['status']}.")
             if tale["source"] == "wikisource":
-                hits = src.search_versions(tale["query"])
+                hits = src.search_versions(tale["query"], "de")
                 if hits:
                     version_title = st.radio("Welche Fassung?", [h["title"] for h in hits], key="new_version")
                 else:
-                    st.warning("Bei Wikisource wurde dazu nichts gefunden. Du kannst unten eine eigene Vorlage einfügen.")
+                    st.warning("Bei Wikisource wurde dazu nichts gefunden. Unten kannst du eine Gliederung erstellen oder eine eigene Vorlage einfügen.")
+            elif tale["source"] == "wikisource_en":
+                version_title, version_lang = tale["page"], "en"
     else:
-        query = st.text_input("Titel des Märchens", placeholder="Zum Beispiel Schneewittchen", max_chars=120, key="q_title")
+        query = st.text_input("Titel des Märchens", placeholder="Zum Beispiel Schneewittchen oder Mulan",
+                              max_chars=120, key="q_title")
         if query.strip():
-            hits = src.search_versions(f"{query.strip()} Märchen")
+            hits = src.search_versions(f"{query.strip()} Märchen", "de")
+            lang = "de"
+            if not hits:
+                hits = src.search_versions(query.strip(), "en")
+                lang = "en"
             if hits:
                 version_title = st.radio("Welche Fassung?", [h["title"] for h in hits], key="q_version")
+                version_lang = lang
                 tale = {"title": query.strip(), "region": "Andere Länder", "country": "",
-                        "source": "wikisource", "origin": "Wikisource", "status": "ungeprüft"}
+                        "source": "wikisource_en" if lang == "en" else "wikisource",
+                        "origin": f"Wikisource ({lang})", "status": "ungeprüft"}
             else:
-                st.warning(
-                    "Zu diesem Titel wurde nichts gefunden. Versuche eine andere Schreibweise, "
-                    "wähle ein Märchen aus der Liste oder füge unten eine eigene Vorlage ein."
-                )
+                st.warning("Zu diesem Titel wurde nichts gefunden. Unten kannst du eine Gliederung erstellen "
+                           "oder eine eigene Vorlage einfügen.")
                 tale = {"title": query.strip(), "region": "Andere Länder", "country": "",
-                        "source": "paste", "origin": "eigene Vorlage", "status": "ungeprüft"}
+                        "source": "paste", "origin": "ohne Textvorlage", "status": "ungeprüft"}
 
     st.markdown("**Vorlage**")
     if st.button("Vorlage laden", disabled=tale is None or tale["source"] == "paste"):
         with st.spinner("Vorlage wird geholt ..."):
-            if tale["source"] == "wikisource" and version_title:
-                text, cut = src.fetch_wikisource(version_title)
-                label = f"Wikisource: {version_title}"
+            if tale["source"] in ("wikisource", "wikisource_en") and version_title:
+                text, cut = src.fetch_wikisource(version_title, version_lang)
+                label = f"Wikisource ({version_lang}): {version_title}"
+                if tale["source"] == "wikisource_en":
+                    label += " (Übersetzung unter CC BY-SA 3.0)"
             elif tale["source"] == "gutenberg":
-                text, cut = src.fetch_gutenberg(tale["book_search"], tale["heading"])
+                ref = tale.get("book_id") or tale.get("book_search")
+                text, cut = src.fetch_gutenberg(str(ref), tale["heading"])
                 label = f"Project Gutenberg: {tale['origin']}"
             else:
                 text, cut, label = "", False, ""
         if text:
-            st.session_state["source"] = {"text": text, "label": label, "cut": cut, "tale": tale["title"]}
+            st.session_state["source"] = {"text": text, "label": label, "cut": cut, "tale": tale["title"],
+                                          "english": version_lang == "en" or tale["source"] == "gutenberg"}
         else:
             st.session_state.pop("source", None)
-            st.warning("Die Vorlage konnte nicht geladen werden. Füge unten eine eigene Vorlage ein.")
+            st.warning("Die Vorlage konnte nicht geladen werden. Erstelle unten eine Gliederung oder füge eine Vorlage ein.")
 
     loaded = st.session_state.get("source")
     if loaded and tale and loaded["tale"] == tale["title"]:
@@ -166,26 +178,56 @@ with tab_new:
         if loaded["cut"]:
             st.caption("Die Vorlage wurde auf die ersten Absätze gekürzt, damit die Anfrage klein bleibt.")
 
-    with st.expander("Eigene Vorlage einfügen (ersetzt die geladene)"):
+    with st.expander("Keine Vorlage? Gliederung erstellen lassen"):
+        st.caption("Die KI fasst die bekannte Handlung in Stichpunkten zusammen. Du prüfst und korrigierst sie. "
+                   "Danach dient die Gliederung als Vorlage.")
+        if st.button("Gliederung erstellen", disabled=tale is None, key="btn_outline"):
+            if not active_key():
+                st.error("Es fehlt ein KI-Zugang.")
+            elif using_demo() and st.session_state.get("demo_calls", 0) >= DEMO_LIMIT:
+                st.error("Das Demo-Kontingent dieser Sitzung ist aufgebraucht.")
+            else:
+                with st.spinner("Gliederung wird erstellt ..."):
+                    try:
+                        outline, _, _ = gen.generate(
+                            active_key(), st.session_state.get("selected_model", gen.MODELS[0]),
+                            gen.build_outline_prompt(tale["title"], tale["region"]))
+                        oid = st.session_state.get("outline_counter", 0) + 1
+                        st.session_state["outline_counter"] = oid
+                        st.session_state["outline"] = {"id": oid, "text": outline, "tale": tale["title"]}
+                        if using_demo():
+                            st.session_state["demo_calls"] = st.session_state.get("demo_calls", 0) + 1
+                    except gen.ProviderError as exc:
+                        st.error(str(exc))
+        outline = st.session_state.get("outline")
+        use_outline = False
+        outline_text = ""
+        if outline and tale and outline["tale"] == tale["title"]:
+            outline_text = st.text_area("Gliederung (bitte prüfen und ändern)", value=outline["text"],
+                                        height=260, key=f"outline_{outline['id']}")
+            use_outline = st.checkbox("Diese Gliederung als Vorlage verwenden", key="use_outline")
+
+    with st.expander("Eigene Vorlage einfügen (hat Vorrang)"):
         own_source = st.text_area("Text der Vorlage", height=200, key="own_source",
                                   help="Nur gemeinfreie Texte oder eigene Zusammenfassungen der Handlung.")
 
     length = st.selectbox("Länge", list(gen.LENGTH_HINTS.keys()), key="length")
     wishes = st.text_input("Zusätzlicher Wunsch (optional)", max_chars=300, key="wishes",
-                           placeholder="Zum Beispiel: etwas ruhiger erzählt")
+                           placeholder="Zum Beispiel: erzähle es poetischer")
     no_source_ok = st.checkbox("Auch ohne Vorlage erzählen (nicht empfohlen, ungenauer)", key="no_source_ok")
 
     if st.button("Märchen erzählen", type="primary", disabled=tale is None):
         if own_source.strip():
             source_text, source_label, english = own_source.strip()[: src.MAX_SOURCE_CHARS], "eigene Vorlage", False
+        elif use_outline and outline_text.strip():
+            source_text, source_label, english = outline_text.strip(), "Gliederung der KI, vom Nutzer geprüft", False
         elif loaded and loaded["tale"] == tale["title"]:
-            source_text, source_label = loaded["text"], loaded["label"]
-            english = tale["source"] == "gutenberg"
+            source_text, source_label, english = loaded["text"], loaded["label"], loaded.get("english", False)
         else:
             source_text, source_label, english = "", "", False
 
         if not source_text and not no_source_ok:
-            st.warning("Bitte zuerst eine Vorlage laden oder einfügen. Ohne Vorlage nur mit dem Häkchen oben.")
+            st.warning("Bitte zuerst eine Vorlage laden, eine Gliederung verwenden oder eine Vorlage einfügen.")
         elif not active_key():
             st.error("Es fehlt ein KI-Zugang. Trage in der Seitenleiste einen eigenen Key ein.")
         elif using_demo() and st.session_state.get("demo_calls", 0) >= DEMO_LIMIT:
@@ -212,7 +254,8 @@ with tab_new:
     if draft:
         st.divider()
         st.subheader(draft["tale"]["title"])
-        st.caption(f"KI-Entwurf, erstellt mit {draft['model']}. Bitte vor der Weitergabe prüfen.")
+        st.caption(f"KI-Entwurf, erstellt mit {draft['model']}. Ungekürzt und ohne Altersfilter, "
+                   "die Anpassung erfolgt in der Vorlesezeit-App.")
         if draft["truncated"]:
             st.warning("Der Text wurde wegen des Längenlimits abgeschnitten. Erzähle noch einmal mit 'Eher knapp'.")
         if not draft["has_source"]:
