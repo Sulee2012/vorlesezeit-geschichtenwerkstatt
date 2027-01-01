@@ -1,1 +1,133 @@
-
+[
+  {
+    "region": "Europa",
+    "country": "Deutschland",
+    "title": "Die weiße Schlange",
+    "source": "wikisource",
+    "query": "Die weiße Schlange Grimm Kinder- und Hausmärchen",
+    "origin": "Brüder Grimm, Kinder- und Hausmärchen",
+    "status": "ungeprüft"
+  },
+  {
+    "region": "Europa",
+    "country": "Deutschland",
+    "title": "Sterntaler",
+    "source": "wikisource",
+    "query": "Die Sterntaler Grimm Kinder- und Hausmärchen",
+    "origin": "Brüder Grimm, Kinder- und Hausmärchen",
+    "status": "ungeprüft"
+  },
+  {
+    "region": "Europa",
+    "country": "Deutschland",
+    "title": "Rotkäppchen",
+    "source": "wikisource",
+    "query": "Rotkäppchen Grimm Kinder- und Hausmärchen",
+    "origin": "Brüder Grimm, Kinder- und Hausmärchen",
+    "status": "ungeprüft"
+  },
+  {
+    "region": "Europa",
+    "country": "Deutschland",
+    "title": "Die Bremer Stadtmusikanten",
+    "source": "wikisource",
+    "query": "Die Bremer Stadtmusikanten Grimm",
+    "origin": "Brüder Grimm, Kinder- und Hausmärchen",
+    "status": "ungeprüft"
+  },
+  {
+    "region": "Europa",
+    "country": "Deutschland",
+    "title": "Der Froschkönig",
+    "source": "wikisource",
+    "query": "Der Froschkönig oder der eiserne Heinrich Grimm",
+    "origin": "Brüder Grimm, Kinder- und Hausmärchen",
+    "status": "ungeprüft"
+  },
+  {
+    "region": "Japan",
+    "country": "Japan",
+    "title": "Momotarō, der Pfirsichjunge",
+    "source": "gutenberg",
+    "book_search": "Japanese Fairy Tales Ozaki",
+    "heading": "Momotaro",
+    "origin": "Yei Theodora Ozaki, Japanese Fairy Tales (1903, englisch)",
+    "status": "ungeprüft"
+  },
+  {
+    "region": "Japan",
+    "country": "Japan",
+    "title": "Urashima Tarō",
+    "source": "gutenberg",
+    "book_search": "Japanese Fairy Tales Ozaki",
+    "heading": "Urashima",
+    "origin": "Yei Theodora Ozaki, Japanese Fairy Tales (1903, englisch)",
+    "status": "ungeprüft"
+  },
+  {
+    "region": "Japan",
+    "country": "Japan",
+    "title": "Der Spatz mit der abgeschnittenen Zunge",
+    "source": "gutenberg",
+    "book_search": "Japanese Fairy Tales Ozaki",
+    "heading": "Tongue-Cut Sparrow",
+    "origin": "Yei Theodora Ozaki, Japanese Fairy Tales (1903, englisch)",
+    "status": "ungeprüft"
+  },
+  {
+    "region": "Japan",
+    "country": "Japan",
+    "title": "Kintarō",
+    "source": "gutenberg",
+    "book_search": "Japanese Fairy Tales Ozaki",
+    "heading": "Kintaro",
+    "origin": "Yei Theodora Ozaki, Japanese Fairy Tales (1903, englisch)",
+    "status": "ungeprüft"
+  },
+  {
+    "region": "China",
+    "country": "China",
+    "title": "Der Arzt",
+    "source": "wikisource",
+    "query": "Chinesische Volksmärchen Der Arzt",
+    "origin": "Richard Wilhelm, Chinesische Volksmärchen",
+    "status": "ungeprüft"
+  },
+  {
+    "region": "China",
+    "country": "China",
+    "title": "Bestrafte Habgier",
+    "source": "wikisource",
+    "query": "Chinesische Volksmärchen Bestrafte Habgier",
+    "origin": "Richard Wilhelm, Chinesische Volksmärchen",
+    "status": "ungeprüft"
+  },
+  {
+    "region": "China",
+    "country": "China",
+    "title": "Hua Mulan (nur mit eigener Vorlage)",
+    "source": "paste",
+    "origin": "Ballade von Mulan (anonym, Volkslied). Vorlage selbst einfügen.",
+    "status": "ungeprüft"
+  },
+  {
+    "region": "Andere Länder",
+    "country": "Indien",
+    "title": "Der Tiger, der Brahmane und der Schakal",
+    "source": "gutenberg",
+    "book_search": "Indian Fairy Tales Jacobs",
+    "heading": "Tiger, the Brahman",
+    "origin": "Joseph Jacobs, Indian Fairy Tales (1892, englisch)",
+    "status": "ungeprüft"
+  },
+  {
+    "region": "Andere Länder",
+    "country": "Indien",
+    "title": "Der Löwe und der Kranich",
+    "source": "gutenberg",
+    "book_search": "Indian Fairy Tales Jacobs",
+    "heading": "Lion and the Crane",
+    "origin": "Joseph Jacobs, Indian Fairy Tales (1892, englisch)",
+    "status": "ungeprüft"
+  }
+]
