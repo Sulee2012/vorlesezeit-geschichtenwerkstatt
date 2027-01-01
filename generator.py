@@ -18,6 +18,7 @@ MODELS = [
     "qwen/qwen3.8-27b",
 ]
 VISION_MODEL = "qwen/qwen3.8-27b"
+MAX_IMAGES_PER_REQUEST = 3   # Grenze des Vision-Modells
 MAX_OUTPUT_TOKENS = 4500   # Obergrenze, kein Ziel
 TIMEOUT = 90
 
@@ -206,6 +207,28 @@ REGELN
 
 
 
+def build_translate_prompt(first: int, last: int, total: int, tail: str = "") -> str:
+    context = ""
+    if tail.strip():
+        context = ("\nBISHER ÜBERSETZT (Ende, nur zur Orientierung, nicht wiederholen)\n" + tail.strip()[-800:] + "\n")
+    return f"""
+Du siehst Ausschnitte (Teil {first} bis {last} von {total}) eines Comics, Mangas, Manhwas oder Webtoons. Die Ausschnitte folgen direkt aufeinander und können am Rand einzelne Bilder zerschneiden.
+{context}
+AUFGABE
+Lies den gesamten Text aus allen Sprechblasen, Gedankenblasen, Erzählkästen und Schriftzügen und übersetze ihn ins Deutsche.
+
+REGELN
+- Gehe Teil für Teil vor, in der Lesereihenfolge (Webtoons von oben nach unten, japanische Mangas meist von rechts nach links).
+- Schreibe pro Teil die Überschrift "Teil N" und darunter nummerierte Zeilen "N. Sprecher (wenn erkennbar): Text".
+- Ist eine Blase am Rand abgeschnitten und stand sie schon im vorigen Teil, übersetze sie nicht noch einmal.
+- Gib Lautmalerei und Geräusche in eckigen Klammern wieder, zum Beispiel [Knall].
+- Übersetze vollständig und sinngemäß, ohne zu kürzen, zu glätten oder zu entschärfen.
+- Ist etwas unleserlich, schreibe [unleserlich].
+- Gib nur die Übersetzung aus, ohne Vorwort und ohne Kommentar.
+""".strip()
+
+
+
 def _post(api_key: str, payload: dict) -> str:
     try:
         resp = requests.post(
@@ -258,7 +281,7 @@ def call_model(api_key: str, model: str, prompt: str) -> tuple[str, bool]:
 
 def call_vision(api_key: str, images: list[tuple[str, bytes]], prompt: str = TRANSLATE_PROMPT) -> tuple[str, bool]:
     content = [{"type": "text", "text": prompt}]
-    for mime, data in images[:5]:
+    for mime, data in images[:MAX_IMAGES_PER_REQUEST]:
         b64 = base64.b64encode(data).decode("ascii")
         content.append({"type": "image_url", "image_url": {"url": f"data:{mime};base64,{b64}"}})
     payload = {

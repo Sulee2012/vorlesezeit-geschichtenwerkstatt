@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 """Quellen: Wikisource (de, en, it, cs, zh), Project Gutenberg (über Gutendex) und Bilder von Webseiten."""
+import io
 import ipaddress
 import re
 import socket
@@ -21,6 +22,8 @@ GUTENDEX = "https://gutendex.com/books"
 HEADERS = {"User-Agent": "Vorlesezeit-Geschichtenwerkstatt/1.0 (privates Projekt)"}
 MAX_SOURCE_CHARS = 9000  # hält Anfrage unter dem Token-Minutenlimit
 MAX_IMAGE_BYTES = 4 * 1024 * 1024
+MAX_SLICE_HEIGHT = 1600   # Höhe eines Ausschnitts in Pixeln
+MAX_SLICE_WIDTH = 1000
 
 
 
@@ -150,7 +153,7 @@ def _public_url(url: str) -> bool:
 
 
 
-def fetch_page_images(url: str, limit: int = 5) -> tuple[list[tuple[str, bytes]], str]:
+def fetch_page_images(url: str, limit: int = 30) -> tuple[list[tuple[str, bytes]], str]:
     """Lädt ein Bild oder die Bilder einer Seite. Nichts wird gespeichert. Gibt (Bilder, Hinweis) zurück."""
     url = url.strip()
     if not _public_url(url):
@@ -192,3 +195,43 @@ def fetch_page_images(url: str, limit: int = 5) -> tuple[list[tuple[str, bytes]]
         return [], ("Auf dieser Seite wurden keine Bilder gefunden. Viele Seiten laden ihre Bilder erst per Skript "
                     "nach. Speichere die Seiten dann als Bilder und lade sie hoch.")
     return images, (f"{skipped} Bild(er) waren größer als 4 MB und wurden übersprungen." if skipped else "")
+
+
+
+def slice_long_image(mime: str, data: bytes, max_h: int = MAX_SLICE_HEIGHT,
+                     max_w: int = MAX_SLICE_WIDTH) -> list[tuple[str, bytes]]:
+    """Zerschneidet lange Streifen (Webtoons) an leeren Zeilen zwischen den Bildern in Ausschnitte."""
+    try:
+        from PIL import Image
+        import numpy as np
+        img = Image.open(io.BytesIO(data))
+        img.load()
+    except Exception:
+        return [(mime, data)]
+    img = img.convert("RGB")
+    w, h = img.size
+    resized = False
+    if w > max_w:
+        img = img.resize((max_w, max(1, int(h * max_w / w))))
+        w, h = img.size
+        resized = True
+    if h <= int(max_h * 1.25) and not resized and len(data) <= MAX_IMAGE_BYTES:
+        return [(mime, data)]
+
+    row_std = np.asarray(img.convert("L"), dtype=np.float32).std(axis=1)
+
+    def encode(part) -> tuple[str, bytes]:
+        buf = io.BytesIO()
+        part.save(buf, format="JPEG", quality=85)
+        return "image/jpeg", buf.getvalue()
+
+    pieces, top = [], 0
+    while h - top > int(max_h * 1.25):
+        target = top + max_h
+        lo = max(top + max_h // 2, target - 400)
+        hi = min(h - 1, target + 200)
+        cut = lo + int(np.argmin(row_std[lo:hi + 1]))  # ruhigste Zeile = Lücke zwischen zwei Bildern
+        pieces.append(encode(img.crop((0, top, w, cut))))
+        top = cut
+    pieces.append(encode(img.crop((0, top, w, h))))
+    return pieces

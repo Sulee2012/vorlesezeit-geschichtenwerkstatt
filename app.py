@@ -436,49 +436,71 @@ with tab_new:
 
 # ---------------------------------------------------------------- Seite übersetzen
 with tab_trans:
-    st.caption("Liest den Text aus Sprechblasen und übersetzt ihn ins Deutsche. Die Bilder werden nur für diese "
-               "Anfrage im Arbeitsspeicher gehalten und nicht gespeichert. Nutze nur Seiten, die du privat nutzen "
-               "darfst. Manche Anbieter verbieten Übersetzung und Kopien in ihren Bedingungen.")
-    uploads = st.file_uploader("Bilder hochladen (bis zu 5)", type=["png", "jpg", "jpeg", "webp"],
+    st.caption("Liest den Text aus Sprechblasen und übersetzt ihn ins Deutsche. Die Bilder werden nur im "
+               "Arbeitsspeicher gehalten und nicht gespeichert. Nutze nur Seiten, die du privat nutzen darfst. "
+               "Manche Anbieter verbieten Übersetzung und Kopien in ihren Bedingungen.")
+    st.caption("Lange Streifen (Webtoons) schneidet die App automatisch an leeren Stellen zwischen den Bildern "
+               "in Ausschnitte. Übersetzt werden immer drei Ausschnitte pro Klick, du bestimmst das Tempo.")
+    uploads = st.file_uploader("Bilder hochladen", type=["png", "jpg", "jpeg", "webp"],
                                accept_multiple_files=True, key="trans_files")
     page_url = st.text_input("oder Adresse eines Bildes oder einer Seite mit Bildern", key="trans_url",
                              placeholder="https://...")
-    if st.button("Übersetzen", type="primary", key="btn_trans", disabled=not (uploads or page_url.strip())):
+    if st.button("Vorbereiten", key="btn_prep", disabled=not (uploads or page_url.strip())):
         images, note = [], ""
         if uploads:
-            for f in uploads[:5]:
+            for f in uploads[:30]:
                 data = f.getvalue()
-                if len(data) > src.MAX_IMAGE_BYTES:
-                    note = "Bilder über 4 MB wurden übersprungen."
-                    continue
                 images.append((f.type or "image/jpeg", data))
         elif page_url.strip():
             with st.spinner("Bilder werden geholt ..."):
                 images, note = src.fetch_page_images(page_url)
+        with st.spinner("Bilder werden in Ausschnitte geschnitten ..."):
+            slices = []
+            for mime, data in images:
+                slices += src.slice_long_image(mime, data)
         if note:
             st.caption(note)
-        if not images:
+        if not slices:
             st.warning("Es liegen keine nutzbaren Bilder vor.")
-        elif not active_key():
-            st.error("Es fehlt ein KI-Zugang. Trage in der Seitenleiste einen eigenen Key ein.")
-        elif demo_exhausted():
-            st.error("Das Demo-Kontingent dieser Sitzung ist aufgebraucht. Mit eigenem Key geht es weiter.")
         else:
-            with st.spinner(f"{len(images)} Bild(er) werden gelesen und übersetzt ..."):
-                try:
-                    result, truncated = gen.call_vision(active_key(), images)
-                    tid = st.session_state.get("trans_counter", 0) + 1
-                    st.session_state["trans_counter"] = tid
-                    st.session_state["trans"] = {"id": tid, "text": result, "truncated": truncated, "n": len(images)}
-                    count_demo()
-                except gen.ProviderError as exc:
-                    st.error(str(exc))
-    trans = st.session_state.get("trans")
-    if trans:
-        if trans["truncated"]:
-            st.warning("Die Übersetzung wurde abgeschnitten. Übersetze weniger Bilder auf einmal.")
-        out = st.text_area(f"Deutsche Übersetzung ({trans['n']} Bild(er))", value=trans["text"], height=420,
-                           key=f"trans_{trans['id']}")
+            st.session_state["trans_slices"] = slices[:60]
+            st.session_state["trans_pos"] = 0
+            st.session_state["trans_text"] = ""
+            st.session_state["trans_id"] = st.session_state.get("trans_id", 0) + 1
+            if len(slices) > 60:
+                st.caption("Es werden die ersten 60 Ausschnitte verwendet.")
+
+    slices = st.session_state.get("trans_slices")
+    if slices:
+        total = len(slices)
+        pos = st.session_state.get("trans_pos", 0)
+        st.progress(min(1.0, pos / total), text=f"{pos} von {total} Ausschnitten übersetzt")
+        if pos < total:
+            last = min(pos + gen.MAX_IMAGES_PER_REQUEST, total)
+            if st.button(f"Ausschnitte {pos + 1} bis {last} übersetzen", type="primary", key="btn_trans"):
+                if not active_key():
+                    st.error("Es fehlt ein KI-Zugang. Trage in der Seitenleiste einen eigenen Key ein.")
+                elif demo_exhausted():
+                    st.error("Das Demo-Kontingent dieser Sitzung ist aufgebraucht. Mit eigenem Key geht es weiter.")
+                else:
+                    prompt = gen.build_translate_prompt(pos + 1, last, total, st.session_state.get("trans_text", ""))
+                    with st.spinner("Die Ausschnitte werden gelesen und übersetzt ..."):
+                        try:
+                            result, truncated = gen.call_vision(active_key(), slices[pos:last], prompt)
+                            old = st.session_state.get("trans_text", "")
+                            st.session_state["trans_text"] = (old + "\n\n" + result).strip()
+                            st.session_state["trans_pos"] = last
+                            count_demo()
+                            if truncated:
+                                st.warning("Diese Übersetzung wurde abgeschnitten.")
+                            st.rerun()
+                        except gen.ProviderError as exc:
+                            st.error(str(exc))
+        else:
+            st.success("Alle Ausschnitte sind übersetzt.")
+    if st.session_state.get("trans_text"):
+        out = st.text_area("Deutsche Übersetzung", value=st.session_state["trans_text"], height=420,
+                           key=f"trans_{st.session_state.get('trans_id', 0)}_{st.session_state.get('trans_pos', 0)}")
         st.download_button("Als TXT herunterladen", data=out, file_name="uebersetzung.txt",
                            mime="text/plain; charset=utf-8", key="dl_trans")
 
