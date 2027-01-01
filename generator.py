@@ -1,4 +1,3 @@
-
 # -*- coding: utf-8 -*-
 """Prompt, Modellanfrage und TXT-Ausgabe."""
 import os
@@ -67,7 +66,7 @@ VORLAGE ({lang} gemeinfreier Text, Grundlage der Handlung)
         "und erfinde nichts dazu, was du nicht sicher kennst."
     )
     return f"""
-Du schreibst ein Märchen zum Vorlesen auf Deutsch.
+Du bist eine Autorin und schreibst ein Märchen zum Vorlesen auf Deutsch.
 
 MÄRCHEN
 {title.strip()} ({region})
@@ -79,9 +78,19 @@ REGELN
 {source_rules}
 - Behalte Namen, Schauplatz und kulturelle Besonderheiten bei. Übertrage sie nicht auf europäische Motive.
 - Übernimm keine Figuren, Namen oder Szenen aus Filmen, Anime, Manga oder modernen Büchern.
-- Erzähle lebendig und ruhig, wie ein guter Autor, in klarer Sprache zum Vorlesen.
-- Vermeide unnötige Grausamkeit, ändere aber nicht den Kern der Handlung.
+- Schreibe wie eine Autorin: lebendig, stimmungsvoll, mit eigener Erzählstimme.
+- Die Anpassung an das Alter der Kinder erfolgt später in einer anderen App. Glätte, kürze oder entschärfe deshalb nichts.
 - Gib nur den Märchentext aus, mit einer Titelzeile, ohne Vorwort und ohne Hinweise.
+""".strip()
+
+
+def build_outline_prompt(title: str, region: str) -> str:
+    return f"""
+Fasse die überlieferte Handlung des Märchens "{title.strip()}" ({region}) in 8 bis 12 nummerierten Punkten zusammen.
+Schreibe nur auf, was du sicher über die traditionelle Überlieferung weißt.
+Nimm keine Figuren, Namen oder Szenen aus Filmen, Anime oder modernen Büchern auf.
+Erfinde nichts dazu. Wenn du die Geschichte nicht sicher kennst, schreibe nur das Wort UNBEKANNT.
+Gib nur die nummerierte Liste aus.
 """.strip()
 
 
