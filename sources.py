@@ -1,1 +1,91 @@
 
+# -*- coding: utf-8 -*-
+"""Quellen: Wikisource (deutsch) und Project Gutenberg (über Gutendex)."""
+import re
+
+import requests
+import streamlit as st
+
+WIKISOURCE_API = "https://de.wikisource.org/w/api.php"
+GUTENDEX = "https://gutendex.com/books"
+HEADERS = {"User-Agent": "Vorlesezeit-Geschichtenwerkstatt/1.0 (privates Projekt)"}
+MAX_SOURCE_CHARS = 9000  # hält Anfrage unter dem Token-Minutenlimit
+
+
+def _cut(text: str, limit: int = MAX_SOURCE_CHARS) -> tuple[str, bool]:
+    text = re.sub(r"\n{3,}", "\n\n", text).strip()
+    if len(text) <= limit:
+        return text, False
+    part = text[:limit]
+    idx = part.rfind("\n\n")
+    if idx > limit * 0.6:
+        part = part[:idx]
+    return part.strip(), True
+
+
+@st.cache_data(ttl=86400, show_spinner=False)
+def search_versions(query: str, limit: int = 8) -> list[dict]:
+    """Gibt Wikisource-Treffer zurück: [{'title': ..., 'snippet': ...}]."""
+    try:
+        r = requests.get(
+            WIKISOURCE_API, headers=HEADERS, timeout=15,
+            params={"action": "query", "list": "search", "format": "json",
+                    "srsearch": query, "srlimit": limit, "srnamespace": 0},
+        )
+        hits = r.json().get("query", {}).get("search", [])
+    except (requests.RequestException, ValueError):
+        return []
+    out = []
+    for h in hits:
+        snippet = re.sub(r"<[^>]+>", "", h.get("snippet", ""))
+        out.append({"title": h.get("title", ""), "snippet": snippet})
+    return out
+
+
+@st.cache_data(ttl=86400, show_spinner=False)
+def fetch_wikisource(page_title: str) -> tuple[str, bool]:
+    try:
+        r = requests.get(
+            WIKISOURCE_API, headers=HEADERS, timeout=20,
+            params={"action": "query", "prop": "extracts", "explaintext": 1,
+                    "titles": page_title, "format": "json"},
+        )
+        pages = r.json().get("query", {}).get("pages", {})
+        text = next(iter(pages.values())).get("extract", "") or ""
+    except (requests.RequestException, ValueError, StopIteration):
+        return "", False
+    return _cut(text)
+
+
+@st.cache_data(ttl=86400, show_spinner=False)
+def fetch_gutenberg(book_search: str, heading: str) -> tuple[str, bool]:
+    """Lädt ein Gutenberg-Buch und schneidet das Märchen ab der Überschrift aus."""
+    try:
+        r = requests.get(GUTENDEX, headers=HEADERS, timeout=20,
+                         params={"search": book_search, "copyright": "false"})
+        results = r.json().get("results", [])
+        if not results:
+            return "", False
+        formats = results[0].get("formats", {})
+        url = next((u for k, u in formats.items()
+                    if k.startswith("text/plain") and not u.endswith(".zip")), "")
+        if not url:
+            return "", False
+        book = requests.get(url, headers=HEADERS, timeout=30)
+        book.encoding = "utf-8"
+        text = book.text
+    except (requests.RequestException, ValueError):
+        return "", False
+
+    lines = text.splitlines(keepends=True)
+    needle = heading.lower()
+    positions, pos = [], 0
+    for line in lines:
+        stripped = line.strip()
+        if stripped and len(stripped) < 120 and needle in stripped.lower():
+            positions.append(pos)
+        pos += len(line)
+    if not positions:
+        return "", False
+    start = positions[1] if len(positions) > 1 else positions[0]  # erstes Vorkommen = Inhaltsverzeichnis
+    return _cut(text[start:])
