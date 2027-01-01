@@ -80,6 +80,7 @@ REGELN
 - Übernimm keine Figuren, Namen oder Szenen aus Filmen, Anime, Manga oder modernen Büchern.
 - Schreibe wie eine Autorin: lebendig, stimmungsvoll, mit eigener Erzählstimme.
 - Die Anpassung an das Alter der Kinder erfolgt später in einer anderen App. Glätte, kürze oder entschärfe deshalb nichts.
+- Ist die Vorlage kein Märchen, keine Sage und keine Volkserzählung (zum Beispiel ein Brief, eine Nachricht, ein politischer oder wissenschaftlicher Text), schreibe ausschließlich das Wort KEINE_MÄRCHENVORLAGE.
 - Gib nur den Märchentext aus, mit einer Titelzeile, ohne Vorwort und ohne Hinweise.
 """.strip()
 
