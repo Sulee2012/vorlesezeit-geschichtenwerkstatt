@@ -191,6 +191,10 @@ with tab_new:
         if loaded["cut"]:
             st.caption("Die Vorlage wurde auf die ersten Absätze gekürzt, damit die Anfrage klein bleibt.")
 
+    if loaded and tale and loaded["tale"] == tale["title"]:
+        with st.expander("Vorlage ansehen (bitte kurz prüfen)"):
+            st.text(loaded["text"][:1500] + (" ..." if len(loaded["text"]) > 1500 else ""))
+
     with st.expander("Keine Vorlage? Gliederung erstellen lassen"):
         st.caption("Die KI fasst die bekannte Handlung in Stichpunkten zusammen. Du prüfst und korrigierst sie. "
                    "Danach dient die Gliederung als Vorlage.")
@@ -252,6 +256,8 @@ with tab_new:
                 try:
                     text, model, truncated = gen.generate(
                         active_key(), st.session_state.get("selected_model", gen.MODELS[0]), prompt)
+                    if "KEINE_MÄRCHENVORLAGE" in text:
+                        raise gen.ProviderError("Die gewählte Vorlage ist kein Märchen. Bitte wähle eine andere Fassung.")
                     draft_id = st.session_state.get("draft_counter", 0) + 1
                     st.session_state["draft_counter"] = draft_id
                     st.session_state["draft"] = {
