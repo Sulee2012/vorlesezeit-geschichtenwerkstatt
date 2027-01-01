@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """Vorlesezeit Geschichtenwerkstatt: Bibliothek, Märchen-Generator und Seitenübersetzer."""
 import json
+import re
 from pathlib import Path
 
 
@@ -92,6 +93,28 @@ def load_library() -> list[dict]:
             "file": path.name,
         })
     return items
+
+
+
+def split_parts(text: str, first: int, last: int) -> dict:
+    """Teilt die Antwort anhand der Überschriften 'Teil N' auf. Gibt {Nummer: Text} zurück, sonst {}."""
+    marks = list(re.finditer(r"(?im)^[#*\s]*Teil\s+(\d+)[^\n]*$", text))
+    if not marks:
+        return {}
+    nums = [int(m.group(1)) for m in marks]
+    offset = 0
+    if nums[0] not in range(first, last + 1):
+        if nums[0] == 1:
+            offset = first - 1
+        else:
+            return {}
+    parts = {}
+    for i, m in enumerate(marks):
+        end = marks[i + 1].start() if i + 1 < len(marks) else len(text)
+        n = nums[i] + offset
+        if first <= n <= last:
+            parts[n] = (parts.get(n, "") + "\n" + text[m.end():end]).strip()
+    return parts
 
 
 
@@ -440,7 +463,7 @@ with tab_trans:
                "Arbeitsspeicher gehalten und nicht gespeichert. Nutze nur Seiten, die du privat nutzen darfst. "
                "Manche Anbieter verbieten Übersetzung und Kopien in ihren Bedingungen.")
     st.caption("Lange Streifen (Webtoons) schneidet die App automatisch an leeren Stellen zwischen den Bildern "
-               "in Ausschnitte. Übersetzt werden immer drei Ausschnitte pro Klick, du bestimmst das Tempo.")
+               "in Ausschnitte. Jeder Ausschnitt erscheint mit seiner Übersetzung darunter. Übersetzt werden drei Ausschnitte pro Klick, du bestimmst das Tempo.")
     uploads = st.file_uploader("Bilder hochladen", type=["png", "jpg", "jpeg", "webp"],
                                accept_multiple_files=True, key="trans_files")
     page_url = st.text_input("oder Adresse eines Bildes oder einer Seite mit Bildern", key="trans_url",
@@ -466,6 +489,7 @@ with tab_trans:
             st.session_state["trans_slices"] = slices[:60]
             st.session_state["trans_pos"] = 0
             st.session_state["trans_text"] = ""
+            st.session_state["trans_blocks"] = []
             st.session_state["trans_id"] = st.session_state.get("trans_id", 0) + 1
             if len(slices) > 60:
                 st.caption("Es werden die ersten 60 Ausschnitte verwendet.")
@@ -475,6 +499,16 @@ with tab_trans:
         total = len(slices)
         pos = st.session_state.get("trans_pos", 0)
         st.progress(min(1.0, pos / total), text=f"{pos} von {total} Ausschnitten übersetzt")
+
+        for block in st.session_state.get("trans_blocks", []):
+            first, last, parts = block["first"], block["last"], block["parts"]
+            for n in range(first, last + 1):
+                st.image(slices[n - 1][1])
+                if parts:
+                    st.text(parts.get(n, "(kein Text erkannt)"))
+            if not parts:
+                st.text(block["raw"])
+
         if pos < total:
             last = min(pos + gen.MAX_IMAGES_PER_REQUEST, total)
             if st.button(f"Ausschnitte {pos + 1} bis {last} übersetzen", type="primary", key="btn_trans"):
@@ -489,20 +523,23 @@ with tab_trans:
                             result, truncated = gen.call_vision(active_key(), slices[pos:last], prompt)
                             old = st.session_state.get("trans_text", "")
                             st.session_state["trans_text"] = (old + "\n\n" + result).strip()
+                            blocks = st.session_state.setdefault("trans_blocks", [])
+                            blocks.append({"first": pos + 1, "last": last, "raw": result,
+                                           "parts": split_parts(result, pos + 1, last)})
                             st.session_state["trans_pos"] = last
                             count_demo()
-                            if truncated:
-                                st.warning("Diese Übersetzung wurde abgeschnitten.")
                             st.rerun()
                         except gen.ProviderError as exc:
                             st.error(str(exc))
         else:
             st.success("Alle Ausschnitte sind übersetzt.")
+
     if st.session_state.get("trans_text"):
-        out = st.text_area("Deutsche Übersetzung", value=st.session_state["trans_text"], height=420,
-                           key=f"trans_{st.session_state.get('trans_id', 0)}_{st.session_state.get('trans_pos', 0)}")
-        st.download_button("Als TXT herunterladen", data=out, file_name="uebersetzung.txt",
-                           mime="text/plain; charset=utf-8", key="dl_trans")
+        with st.expander("Gesamttext (zum Kopieren und Herunterladen)"):
+            out = st.text_area("Deutsche Übersetzung", value=st.session_state["trans_text"], height=360,
+                               key=f"trans_{st.session_state.get('trans_id', 0)}_{st.session_state.get('trans_pos', 0)}")
+            st.download_button("Als TXT herunterladen", data=out, file_name="uebersetzung.txt",
+                               mime="text/plain; charset=utf-8", key="dl_trans")
 
 
 # ---------------------------------------------------------------- Hilfe
