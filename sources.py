@@ -45,16 +45,35 @@ def search_versions(query: str, lang: str = "de", limit: int = 8) -> list[dict]:
     return out
 
 
+def filter_hits(hits: list[dict], query: str, strict: bool = False) -> list[dict]:
+    """Treffer mit Wörtern der Suche im Titel zuerst, Übersetzungen vor anderen Seiten."""
+    words = [w.lower() for w in re.findall(r"\w{4,}", query)]
+    good = [h for h in hits if any(w in h["title"].lower() for w in words)]
+    good.sort(key=lambda h: 0 if h["title"].startswith("Translation:") else 1)
+    if strict:
+        return good
+    return good + [h for h in hits if h not in good]
+
+
 @st.cache_data(ttl=86400, show_spinner=False)
 def fetch_wikisource(page_title: str, lang: str = "de") -> tuple[str, bool]:
+    api = WIKISOURCE_APIS[lang]
+    text = ""
     try:
-        r = requests.get(
-            WIKISOURCE_APIS[lang], headers=HEADERS, timeout=20,
-            params={"action": "query", "prop": "extracts", "explaintext": 1,
-                    "titles": page_title, "format": "json"},
-        )
+        r = requests.get(api, headers=HEADERS, timeout=20,
+                         params={"action": "query", "prop": "extracts", "explaintext": 1,
+                                 "titles": page_title, "format": "json"})
         pages = r.json().get("query", {}).get("pages", {})
         text = next(iter(pages.values())).get("extract", "") or ""
+        if not text.strip():
+            r = requests.get(api, headers=HEADERS, timeout=20,
+                             params={"action": "parse", "page": page_title, "prop": "text",
+                                     "format": "json", "disableeditsection": 1})
+            html = r.json().get("parse", {}).get("text", {}).get("*", "")
+            html = re.sub(r"(?s)<(script|style|table).*?</\1>", "", html)
+            html = re.sub(r"</(p|div|li|h\d)>", "\n\n", html)
+            text = re.sub(r"<[^>]+>", "", html)
+            text = re.sub(r"&#?\w+;", " ", text)
     except (requests.RequestException, ValueError, StopIteration):
         return "", False
     return _cut(text)
