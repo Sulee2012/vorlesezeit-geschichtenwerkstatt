@@ -1,4 +1,3 @@
-
 # -*- coding: utf-8 -*-
 """Quellen: Wikisource (deutsch) und Project Gutenberg (über Gutendex)."""
 import re
@@ -6,7 +5,10 @@ import re
 import requests
 import streamlit as st
 
-WIKISOURCE_API = "https://de.wikisource.org/w/api.php"
+WIKISOURCE_APIS = {
+    "de": "https://de.wikisource.org/w/api.php",
+    "en": "https://en.wikisource.org/w/api.php",
+}
 GUTENDEX = "https://gutendex.com/books"
 HEADERS = {"User-Agent": "Vorlesezeit-Geschichtenwerkstatt/1.0 (privates Projekt)"}
 MAX_SOURCE_CHARS = 9000  # hält Anfrage unter dem Token-Minutenlimit
@@ -24,13 +26,14 @@ def _cut(text: str, limit: int = MAX_SOURCE_CHARS) -> tuple[str, bool]:
 
 
 @st.cache_data(ttl=86400, show_spinner=False)
-def search_versions(query: str, limit: int = 8) -> list[dict]:
+def search_versions(query: str, lang: str = "de", limit: int = 8) -> list[dict]:
     """Gibt Wikisource-Treffer zurück: [{'title': ..., 'snippet': ...}]."""
     try:
         r = requests.get(
-            WIKISOURCE_API, headers=HEADERS, timeout=15,
+            WIKISOURCE_APIS[lang], headers=HEADERS, timeout=15,
             params={"action": "query", "list": "search", "format": "json",
-                    "srsearch": query, "srlimit": limit, "srnamespace": 0},
+                    "srsearch": query, "srlimit": limit,
+                    "srnamespace": "0|114" if lang == "en" else "0"},
         )
         hits = r.json().get("query", {}).get("search", [])
     except (requests.RequestException, ValueError):
@@ -43,10 +46,10 @@ def search_versions(query: str, limit: int = 8) -> list[dict]:
 
 
 @st.cache_data(ttl=86400, show_spinner=False)
-def fetch_wikisource(page_title: str) -> tuple[str, bool]:
+def fetch_wikisource(page_title: str, lang: str = "de") -> tuple[str, bool]:
     try:
         r = requests.get(
-            WIKISOURCE_API, headers=HEADERS, timeout=20,
+            WIKISOURCE_APIS[lang], headers=HEADERS, timeout=20,
             params={"action": "query", "prop": "extracts", "explaintext": 1,
                     "titles": page_title, "format": "json"},
         )
@@ -58,15 +61,20 @@ def fetch_wikisource(page_title: str) -> tuple[str, bool]:
 
 
 @st.cache_data(ttl=86400, show_spinner=False)
-def fetch_gutenberg(book_search: str, heading: str) -> tuple[str, bool]:
-    """Lädt ein Gutenberg-Buch und schneidet das Märchen ab der Überschrift aus."""
+def fetch_gutenberg(book_ref: str, heading: str) -> tuple[str, bool]:
+    """book_ref: Gutenberg-Nummer (z. B. "4018") oder Suchbegriff."""
     try:
-        r = requests.get(GUTENDEX, headers=HEADERS, timeout=20,
-                         params={"search": book_search, "copyright": "false"})
-        results = r.json().get("results", [])
-        if not results:
-            return "", False
-        formats = results[0].get("formats", {})
+        if str(book_ref).isdigit():
+            r = requests.get(f"{GUTENDEX}/{book_ref}", headers=HEADERS, timeout=20)
+            book_meta = r.json()
+        else:
+            r = requests.get(GUTENDEX, headers=HEADERS, timeout=20,
+                             params={"search": book_ref, "copyright": "false"})
+            results = r.json().get("results", [])
+            if not results:
+                return "", False
+            book_meta = results[0]
+        formats = book_meta.get("formats", {})
         url = next((u for k, u in formats.items()
                     if k.startswith("text/plain") and not u.endswith(".zip")), "")
         if not url:
